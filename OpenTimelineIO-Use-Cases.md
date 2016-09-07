@@ -1,5 +1,6 @@
 OpenTimelineIO is designed for use in visual effects and feature animation studios. Here are some specific use cases that illustrate how OTIO is meant to be used. These use cases will also help to direct future development of new features in OTIO.
 
+0. [OpenTimelineIO Use Cases]
 1. [Use Case: Shots Added/Removed from the Cut]
 2. [Use Case: Animation Shot Frame Ranges Changed]
 
