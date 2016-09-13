@@ -3,8 +3,8 @@ Versioning Schemas
 
 During development, it is natural that the fields on objects in OTIO change.  To accommodate this, OTIO has a system for handling version differences and upgrading older schemas to new ones.  There are two components:
 
-1.) serializeable_label on the class has a name and version field: `Foo.5` -- `Foo` is the schema name and `5` is the version.
-2.) `upgrade_function_for` decorator
+1. `serializeable_label` on the class has a name and version field: `Foo.5` -- `Foo` is the schema name and `5` is the version.
+2. `upgrade_function_for` decorator
 
 
 Changing a Field
