@@ -134,3 +134,29 @@ def write_to_string(input_otio):
     result += ",".join(item.name, start, duration) + "\n"
   return result
 ```
+
+More complex timelines will contain multiple tracks and nested sequences. OTIO supports nesting via the abstract Composition class, with two concrete subclasses, Sequence and Stack. In general a Composition has children, each of which is an Item. Since Composition is also a subclass of Item, they can be nested arbitrarily.
+
+In typical usage, you are likely to find that a Timeline has a Stack (the property called 'tracks'), and each item within that Stack is a Sequence. Each item within a Sequence will usually be a Clip or Filler.
+
+If the format your adapter supports allows arbitrary nesting, then you should traverse the composition in a general way, like this:
+```
+def export_otio_item(item):
+  result = MyThing(item)
+  if isinstance(item, otio.core.Composition):
+    result.children = map(export_otio_item, item.children)
+  return result
+```
+
+If the format your adapter supports has strict expectations about the structure, then you should validate that the input has the expected structure and then traverse it based on those expectations, like this:
+```
+def export_timeline(timeline):
+  result = MyTimeline(timeline.name, ...)
+  for track in timeline.tracks:
+    if !isinstance(track, otio.schema.Sequence):
+      raise Exception("This adapter requires each track to be a sequence, not a "+typeof(track))
+    t = result.AddTrack(track.name, ...)
+    for clip in track.each_clip():
+      c = result.AddClip(clip.name, ...)
+  return result
+```
