@@ -26,6 +26,8 @@ For example, to register `myadapter.py` that supports files with a `.myext` file
         },
 ```
 
+Currently (as of OTIO Alpha 2) only execution_scope "in process" is supported, and built-in adapters should be pure-Python with no external dependencies. If your adapter needs to pull in other dependencies, then you can register it in a separate plugin manifest located via the $OTIO_PLUGIN_MANIFEST_PATH environment variable. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+
 Each adapter must implement at least one of these functions:
 ```
 def read_from_file(filepath):
@@ -46,4 +48,3 @@ def write_to_file(input_otio, filepath):
 ```
 
 If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`. (TODO: is the opposite true also?)
-
