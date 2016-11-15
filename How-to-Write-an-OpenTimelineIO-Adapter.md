@@ -13,6 +13,19 @@ The otio.adapters module will look at the file extension (in this case ".edl" or
 
 Note that the OTIO JSON format is treated like an adapter as well. The ".otio" format is the only format that is lossless. It can store and retrieve all of the objects, metadata and features available in OpenTimelineIO. Other formats are lossy - they will only store and retrieve features that are supported by that format (and by the adapter implementation).
 
+To create a new OTIO Adapter, you need to create a file `myadapter.py` in the `opentimelineio/adapters` folder. Then add an entry to `builtin_adapters.plugin_manifest.json` that registers your new adapter.
+
+For example, to register `myadapter.py` that supports files with a `.myext` file extension:
+```
+        {
+            "OTIO_SCHEMA" : "Adapter.1",
+            "name" : "myadapter",
+            "execution_scope" : "in process",
+            "filepath" : "myadapter.py",
+            "suffixes" : ["myext"]
+        },
+```
+
 Each adapter must implement at least one of these functions:
 ```
 def read_from_file(filepath):
@@ -31,3 +44,6 @@ def write_to_file(input_otio, filepath):
   ...
   return
 ```
+
+If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`. (TODO: is the opposite true also?)
+
