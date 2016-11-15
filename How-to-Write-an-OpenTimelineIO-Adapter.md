@@ -13,6 +13,8 @@ The otio.adapters module will look at the file extension (in this case ".edl" or
 
 Note that the OTIO JSON format is treated like an adapter as well. The ".otio" format is the only format that is lossless. It can store and retrieve all of the objects, metadata and features available in OpenTimelineIO. Other formats are lossy - they will only store and retrieve features that are supported by that format (and by the adapter implementation).
 
+## Registering Your Adapter
+
 To create a new OTIO Adapter, you need to create a file `myadapter.py` in the `opentimelineio/adapters` folder. Then add an entry to `builtin_adapters.plugin_manifest.json` that registers your new adapter.
 
 For example, to register `myadapter.py` that supports files with a `.myext` file extension:
@@ -27,6 +29,8 @@ For example, to register `myadapter.py` that supports files with a `.myext` file
 ```
 
 Currently (as of OTIO Alpha 2) only execution_scope "in process" is supported, and built-in adapters should be pure-Python with no external dependencies. If your adapter needs to pull in other dependencies, then you can register it in a separate plugin manifest located via the $OTIO_PLUGIN_MANIFEST_PATH environment variable. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+
+## Required Functions
 
 Each adapter must implement at least one of these functions:
 ```
@@ -49,6 +53,8 @@ def write_to_file(input_otio, filepath):
 
 If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`. (TODO: is the opposite true also?)
 
+## Constructing a Timeline
+
 To construct a Timeline in the `read_from_string` or `read_from_file` functions, you can use the API like this:
 ```
 timeline = otio.schema.Timeline()
@@ -61,9 +67,54 @@ clip.name = "Wedding Video"
 track.append(clip)
 ```
 
+### Metadata
+
 If your timeline, tracks, clips or other objects have format-specific, application-specific or studio-specific metadata, then you can add metadata to any of the OTIO schema objects like this:
 ```
-timeline.metadata["mystudio"] = {"showID": "zz"}
-clip.metadata["mystudio"] = {"shotID": "zz1234", "takeNumber": 17, "department": "animation", "artist": "hanna"}
+timeline.metadata["mystudio"] = {
+  "showID": "zz"
+}
+clip.metadata["mystudio"] = {
+  "shotID": "zz1234",
+  "takeNumber": 17,
+  "department": "animation",
+  "artist": "hanna"
+}
 ```
 Note that all metadata should be nested inside a sub-dictionary (in this example "mystudio") so that metadata from other applications, pipeline steps, etc. can be kept separate. OTIO carries this metadata along blindly, so you can put whatever you want in there (within reason). Very large data should probably not go in there.
+
+### Media References
+
+Clip media (if known) should be linked like this:
+```
+clip.media_reference = otio.media_reference.External(
+  target_url="file://example/movie.mov"
+)
+```
+
+Some formats don't support direct links to media, but focus on metadata instead. It is fine to leave the media_reference empty (None) if your adapter doesn't know a real file path or URL for the media.
+
+### Source Range vs Available Range
+
+To specify the range of media used in the Clip, you must set the Clip's source_range like this:
+```
+clip.source_range = otio.opentime.TimeRange(
+  start_time=otio.opentime.RationalTime(150, 24), # frame 150 @ 24fps
+  duration=otio.opentime.RationalTime(200, 24) # 200 frames @ 24fps
+)
+```
+
+Note that the source_range of the clip is not necessarily the same as the available_range of the media reference. You may have a clip that uses only a portion of a longer piece of media, or you might have some media that is too short for the desired clip length. Both of these are fine in OTIO. Also, clips can be relinked to different media, in which case the source_range of the clip stays the same, but the media_reference (and its available_range) will change after the relink. For example, you might relink from an old render to a newer render which has been extended to cover the source_range references by the clip.
+
+If you know the range of media available at that Media Reference's URL, then you can specify it like this:
+```
+clip.media_reference = otio.media_reference.External(
+  target_url="file://example/movie.mov",
+  available_range=otio.opentime.TimeRange(
+    start_time=otio.opentime.RationalTime(100, 24), # frame 100 @ 24fps
+    duration=otio.opentime.RationalTime(500, 24) # 500 frames @ 24fps
+  )
+)
+```
+
+It is fine to leave the Media Reference's available_range empty if you don't know it, but you should always specify a Clip's source_range.
