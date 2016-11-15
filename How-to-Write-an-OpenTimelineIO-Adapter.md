@@ -118,3 +118,4 @@ clip.media_reference = otio.media_reference.External(
 ```
 
 It is fine to leave the Media Reference's available_range empty if you don't know it, but you should always specify a Clip's source_range.
+
