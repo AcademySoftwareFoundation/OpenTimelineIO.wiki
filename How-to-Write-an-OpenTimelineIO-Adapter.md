@@ -48,3 +48,15 @@ def write_to_file(input_otio, filepath):
 ```
 
 If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`. (TODO: is the opposite true also?)
+
+To construct a Timeline in the `read_from_string` or `read_from_file` functions, you can use the API like this:
+```
+timeline = otio.schema.Timeline()
+timeline.name = "Example Timeline"
+track = otio.schema.Sequence()
+track.name = "V1"
+timeline.tracks.append(track)
+clip = otio.schema.Clip()
+clip.name = "Wedding Video"
+track.append(clip)
+```
