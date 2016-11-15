@@ -60,3 +60,10 @@ clip = otio.schema.Clip()
 clip.name = "Wedding Video"
 track.append(clip)
 ```
+
+If your timeline, tracks, clips or other objects have format-specific, application-specific or studio-specific metadata, then you can add metadata to any of the OTIO schema objects like this:
+```
+timeline.metadata["mystudio"] = {"showID": "zz"}
+clip.metadata["mystudio"] = {"shotID": "zz1234", "takeNumber": 17, "department": "animation", "artist": "hanna"}
+```
+Note that all metadata should be nested inside a sub-dictionary (in this example "mystudio") so that metadata from other applications, pipeline steps, etc. can be kept separate. OTIO carries this metadata along blindly, so you can put whatever you want in there (within reason). Very large data should probably not go in there.
