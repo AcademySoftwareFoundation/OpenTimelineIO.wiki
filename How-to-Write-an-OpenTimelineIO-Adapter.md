@@ -119,3 +119,18 @@ clip.media_reference = otio.media_reference.External(
 
 It is fine to leave the Media Reference's available_range empty if you don't know it, but you should always specify a Clip's source_range.
 
+## Traversing a Timeline
+
+When exporting a Timeline in the `write_to_string` or `write_to_file` functions, you will need to traverse the Timeline data structure. Some formats only support a single track, so a simple adapter might work like this:
+```
+def write_to_string(input_otio):
+  """Turn a single track timeline into a very simple CSV."""
+  result = "Clip,Start,Duration\n"
+  if len(input_otio.tracks) != 1:
+    raise Exception("This adapter does not support multiple tracks.")
+  for item in input_otio.each_clip():
+    start = otio.opentime.to_seconds(item.source_range.start_time)
+    duration = otio.opentime.to_seconds(item.source_range.duration)
+    result += ",".join(item.name, start, duration) + "\n"
+  return result
+```
