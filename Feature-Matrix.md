@@ -1,3 +1,5 @@
+Adapters may or may not support all of the features of OpenTimelineIO or the format they convert to/from. Here is a list of features and which adapters do/don't support those features.
+
 Feature               | OTIO    | EDL           | FCPXML        | AAF
 --------------------- | ------- | ------------- | ------------- | ----
 Single Track of Clips | yes     | yes           | needs testing | planned
