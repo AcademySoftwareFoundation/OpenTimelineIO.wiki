@@ -2,11 +2,11 @@ Adapters may or may not support all of the features of OpenTimelineIO or the for
 
 Feature               | OTIO    | EDL           | FCPXML        | AAF
 --------------------- | ------- | ------------- | ------------- | ----
-Single Track of Clips | yes     | yes           | needs testing | planned
+Single Track of Clips | yes     | yes           | planned       | planned
 Multiple Video Tracks | yes     | unclear       | planned       | planned
 Audio Tracks & Clips  | yes     | needs testing | planned       | planned
 Filler                | yes     | needs testing | planned       | planned
-Markers               | yes     | planned       | needs testing | planned
+Markers               | yes     | planned       | planned       | planned
 Nesting               | yes     | never         | planned       | planned
 Transition            | planned | planned       | planned       | planned
 Audio/Video Effects   | planned | unclear       | planned       | planned
