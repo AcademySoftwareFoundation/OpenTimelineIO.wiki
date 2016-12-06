@@ -9,5 +9,5 @@ Filler                | yes     | needs testing  | planned alpha3 | planned
 Markers               | yes     | planned alpha3 | planned alpha3 | planned
 Nesting               | yes     | never          | planned alpha3 | planned
 Transition            | planned | planned        | planned        | planned
-Audio/Video Effects   | planned | unclear        | planned        | planned
-Speed Effects         | planned | unclear        | planned        | planned
+Audio/Video Effects   | planned | needs research | planned        | planned
+Speed Effects         | planned | planner        | planned        | planned
