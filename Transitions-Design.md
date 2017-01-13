@@ -13,3 +13,8 @@ What does it look like to the user on an NLE.
 Tech Details
 
 How does it appear in the file format...
+
+Type of Transition
+
+SMPTE standard wipe, dissolve, etc...
+Do we capture the settings for each type?
