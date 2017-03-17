@@ -21,12 +21,25 @@ Schema composition objects (`otio.schema.Stack` and `otio.schema.Sequence`) impl
 
 ```
 import opentimelineio as otio
+
+# read the timeline into memory
 tl = otio.adapters.read_from_file("my_file.otio")
+
 for each_seq in tl.tracks:
   for each_item in each_seq:
    if isinstance(each_item, otio.schema.Clip):
     print each_item.media_reference
 ```
+
+## Time on otio.schema.Clip
+
+A clip may set its timing information (which is used to determine its `duration()`) by configuring either its:
+- `.media_reference.available_range`
+ This is the range of the available media that can be cut in.  So for example, frames 10-100 have been rendered and prepared for editorial.
+- `.source_range` 
+ The range of media that is cut into the sequence, in the space of the available range (if it is set). In other words, it further truncates the available_range.
+
+A clip must have at least one set or else its duration is not computable.
 
 ## otio.opentime
 
