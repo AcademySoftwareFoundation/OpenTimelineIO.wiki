@@ -31,6 +31,18 @@ for each_seq in tl.tracks:
     print each_item.media_reference
 ```
 
+or, in the case of any nested composition, like this:
+
+```
+import opentimelineio as otio
+
+# read the timeline into memory
+tl = otio.adapters.read_from_file("my_file.otio")
+
+for clip in tl.each_clip():
+  print each_item.media_reference
+```
+
 ## Time on otio.schema.Clip
 
 A clip may set its timing information (which is used to determine its `duration()`) by configuring either its:
@@ -55,15 +67,19 @@ A range in time.  Encodes the start time and the duration, meaning that end_time
 
 ## otio.adapters
 
-Adapters can be defined in the system (outside of the distribution) via JSON files that can be placed on the `OTIO_PLUGIN_MANIFEST_PATH` environment variable to be made available to OTIO.
+OpenTimelineIO includes several adapters for reading and writing from other file formats. The `otio.adapters` module has convenience functions that will auto-detect which adapter to use, or you can specify the one you want.
+
+Adapters can be added to the system (outside of the distribution) via JSON files that can be placed on the `OTIO_PLUGIN_MANIFEST_PATH` environment variable to be made available to OTIO.
 
 Most common usage only cares about:
-- `otio.adapters.read_from_file(filepath)`
-- `otio.adapters.read_from_string(filepath, adapter_name)`
-- `otio.adapters.write_to_file(filepath)`
-- `otio.adapters.write_to_string(filepath, adapter_name)`
+- `timeline = otio.adapters.read_from_file(filepath)`
+- `timeline = otio.adapters.read_from_string(rawtext, adapter_name)`
+- `otio.adapters.write_to_file(timeline, filepath)`
+- `rawtext = otio.adapters.write_to_string(timeline, adapter_name)`
 
 The native format serialization (`.otio` files) is handled via the "otio_json" adapter, `otio.adapters.otio_json`.
+
+In most cases you don't need to worry about adapter names, just use `otio.adapters.read_from_file` and `otio.adapters.write_to_file` and it will figure out which one to use based on the filename extension.
 
 For more information, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-Write-an-OpenTimelineIO-Adapter
 
