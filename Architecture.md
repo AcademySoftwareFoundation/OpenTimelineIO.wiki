@@ -1,0 +1,48 @@
+# Overview
+
+OpenTimelineIO is an open source library by Pixar Animation Studios for the interchange of editorial information.  This document describes the structure of the python library.
+
+To import the library into python:
+`import opentimelineio as otio`
+
+# Modules
+
+The most interesting pieces of OTIO to a developer integrating OTIO into another application or workflow are:
+- `otio.schema`: the classes that describe the in-memory OTIO representation
+- `otio.opentime`
+     Classes and utility functions for representing time, time ranges and time transforms.
+- `otio.adapters`: modules that can read and or write to or from an on-disk format and the in-memory OTIO representation.
+
+## otio.schema
+
+The in-memory OTIO representation data model is rooted at an `otio.shema.Timeline` which has a member `.tracks` which is a `otio.schema.Stack` of `otio.schema.Sequences`, which contain either `otio.schema.Clip` or `otio.shema.Filler`.  The `otio.schema.Clip` objects can reference media through a `otio.media_reference.External` or indicate that they are missing a reference to real media with a `otio.media_reference.MissingReference`.  All objects have a metadata dictionary for blind data.
+
+## otio.opentime
+
+Opentime encodes timing related information.
+
+### RationalTime
+
+A point in time at rt.value*(1/rt.rate)seconds.  Can be rescaled into another RationalTime's rate.
+
+### TimeRange
+
+A range in time.  Encodes the start time and the duration, meaning that end_time_inclusive (last portion of a sample in the time range) and end_time_exclusive can be computed.
+
+## otio.adapters
+
+Adapters can be defined in the system (outside of the distribution) via JSON files that can be placed on the `OTIO_PLUGIN_MANIFEST_PATH` environment variable to be made available to OTIO.
+
+Most common usage only cares about:
+- `otio.adapters.read_from_file(filepath)`
+- `otio.adapters.read_from_string(filepath, adapter_name)`
+- `otio.adapters.write_to_file(filepath)`
+- `otio.adapters.write_to_string(filepath, adapter_name)`
+
+The native format serialization (`.otio` files) is handled via the "otio_json" adapter, `otio.adapters.otio_json`.
+
+For more information, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-Write-an-OpenTimelineIO-Adapter
+
+# Example Scripts
+
+Example scripts are located in the `examples` subdirectory: https://github.com/PixarAnimationStudios/OpenTimelineIO/tree/master/examples
