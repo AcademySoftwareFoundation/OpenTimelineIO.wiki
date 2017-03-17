@@ -22,9 +22,10 @@ Schema composition objects (`otio.schema.Stack` and `otio.schema.Sequence`) impl
 ```
 import opentimelineio as otio
 tl = otio.adapters.read_from_file("my_file.otio")
-for each_eq in tl.tracks:
- for each_item in each_eq:
-  print each_item.media_reference
+for each_seq in tl.tracks:
+  for each_item in each_seq:
+   if isinstance(each_item, otio.schema.Clip):
+    print each_item.media_reference
 ```
 
 ## otio.opentime
