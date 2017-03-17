@@ -40,7 +40,7 @@ import opentimelineio as otio
 tl = otio.adapters.read_from_file("my_file.otio")
 
 for clip in tl.each_clip():
-  print each_item.media_reference
+  print clip.media_reference
 ```
 
 ## Time on otio.schema.Clip
