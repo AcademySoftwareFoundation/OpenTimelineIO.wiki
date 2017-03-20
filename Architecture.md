@@ -86,3 +86,10 @@ For more information, see: https://github.com/PixarAnimationStudios/OpenTimeline
 # Example Scripts
 
 Example scripts are located in the `examples` subdirectory: https://github.com/PixarAnimationStudios/OpenTimelineIO/tree/master/examples
+
+# PyDoc
+
+Provided you have sphinx installed, if you'd like to generate local pydoc for OTIO, you can run:
+`make doc-html`
+
+Which should generate documentation for you.
