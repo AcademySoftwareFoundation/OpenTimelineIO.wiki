@@ -90,6 +90,7 @@ Example scripts are located in the `examples` subdirectory: https://github.com/P
 # PyDoc
 
 Provided you have sphinx installed, if you'd like to generate local pydoc for OTIO, you can run:
+
 `make doc-html`
 
 Which should generate documentation for you.
