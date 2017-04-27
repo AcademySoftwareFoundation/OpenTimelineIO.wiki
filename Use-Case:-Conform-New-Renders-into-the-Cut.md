@@ -20,10 +20,10 @@ Artists working on the animation or visual effects for shots in a sequence often
     - Single video track (done)
     - Clip names (done)
     - Source range for each clip (done)
-    - Transitions (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/6)
+    - Transitions (done) (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/6)
 - RV support
-    - OTIO to RV Session file via adapter (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/64)
-    - RV Plugin that uses OTIO to read an EDL (Pixar has use-case specific code for this)
+    - OTIO to RV Session file via adapter (done) (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/64)
+    - RV Plugin that uses OTIO to read an EDL (Pixar has use-case specific code for this) (done)
 - Relinking
-    - Relinking the whole EDL to segments of the full sequence QuickTime movie.
-    - Relinking of individual clips to renders of those shots.
+    - Relinking the whole EDL to segments of the full sequence QuickTime movie. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 )
+    - Relinking of individual clips to renders of those shots. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 )
