@@ -9,7 +9,7 @@ undoubtedly be cases where this is not practical, so we document the format here
 OpenTimelineIO files should have a `.otio` path extension. Please do not use `.json` to name OTIO files.
 
 ## MIME Type/UTI
-TODO: Should we specify a MIME Type and/or UTI `com.pixar.opentimelineio` for OTIO, or just use MIME: `application/json` and UTI: `public.json`?
+TODO: Should we specify a MIME Type `application/vnd.pixar.opentimelineio+json` and UTI `com.pixar.opentimelineio` for OTIO, or just use MIME: `application/json` and UTI: `public.json`?
 
 ## Contents
 OpenTimelineIO files are serialized as JSON (http://www.json.org)
