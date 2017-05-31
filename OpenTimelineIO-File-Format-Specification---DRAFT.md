@@ -5,13 +5,13 @@ We strongly recommend that you use the OpenTimelineIO library to read and write 
 undoubtedly be cases where this is not practical, so we document the format here for clarity.
 
 ## Naming
-OpenTimelineIO files should have a ".otio" path extension. Please do not use ".json" to name OTIO files.
+OpenTimelineIO files should have a `.otio` path extension. Please do not use `.json` to name OTIO files.
 
 ## MIME Type/UTI
-TODO: Should we specify a MIME Type and/or UTI "com.pixar.opentimelineio" for OTIO, or just use MIME: "application/json" and UTI: "public.json"?
+TODO: Should we specify a MIME Type and/or UTI `com.pixar.opentimelineio` for OTIO, or just use MIME: `application/json` and UTI: `public.json`?
 
 ## Contents
-OpenTimelineIO files are serialized as JSON [http://www.json.org].
+OpenTimelineIO files are serialized as JSON (http://www.json.org)
 
 ## Structure
 An OTIO file is a tree structure of nested OTIO objects. Each OTIO object is stored as a JSON dictionary with member fields,
@@ -27,7 +27,7 @@ file should guard against unexpected top level types and fail gracefully.
 Note also, that this is the reason that there is no top level file format version in OTIO. Each data type has a version instead to allow for more granular versioning.
 
 Each OTIO object has a "OTIO_SCHEMA" key/value pair that identifies the OTIO data type and version of that type.
-For example "OTIO_SCHEMA": "Timeline.1" or "OTIO_SCHEMA": "Clip.5". This allows future versions of OTIO to change the serialization details of each data type
+For example `"OTIO_SCHEMA": "Timeline.1"` or `"OTIO_SCHEMA": "Clip.5"`. This allows future versions of OTIO to change the serialization details of each data type
 independently and introduce new data types over time. (TODO: Link to discussion on schema versioning.)
 
 Member fields of each data type are encoded as key/value pairs in the containing object's dictionary. The value of each key can be a JSON string, number, list,
