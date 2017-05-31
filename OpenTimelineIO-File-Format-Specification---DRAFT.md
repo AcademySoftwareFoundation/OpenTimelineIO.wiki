@@ -38,6 +38,10 @@ OTIO JSON files are typically formatted with indentation to make them easier to 
 readability which makes debugging much easier. Since human readablility and ease of use are explicit goals of the OpenTimelineIO project, we recommend that you
 do not minify OTIO JSON unless absolutely necessary. If file size is really important, you should probably gzip them instead.
 
+## Metadata
+
+TODO: Explain how metadata works and why we do it that way.
+
 ## Example:
 
 ```
