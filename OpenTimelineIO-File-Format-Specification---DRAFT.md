@@ -1,4 +1,5 @@
-# OpenTimelineIO File Format Specification v0.5
+## Version
+This DRAFT describes the OpenTimelineIO JSON File Format as of OTIO Alpha 5.
 
 ## Note
 We strongly recommend that you use the OpenTimelineIO library to read and write OTIO files instead of implementing your own parser or writer. However, there will
