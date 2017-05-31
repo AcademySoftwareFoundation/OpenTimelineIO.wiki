@@ -16,9 +16,9 @@ OpenTimelineIO files are serialized as JSON (http://www.json.org)
 
 ## Structure
 An OTIO file is a tree structure of nested OTIO objects. Each OTIO object is stored as a JSON dictionary with member fields,
-each of which may contain simple data
-types or nested OTIO objects. OTIO does not support instancing, so you cannot reference the same object multiple times in the tree structure. If the same clip
-or media appears multiple times in your timeline, it will appear as identical copies of the Clip or MediaReference object.
+each of which may contain simple data types or nested OTIO objects.
+
+OTIO does not support instancing, so you cannot reference the same object multiple times in the tree structure. If the same clip or media appears multiple times in your timeline, it will appear as identical copies of the Clip or MediaReference object.
 
 The top level object in an OTIO file can be any OTIO data type, but is typically a Timeline. This means that most use cases will assume that the top level
 object is a Timeline, but in specific workflows, you can read and write otio files that contain
@@ -27,7 +27,7 @@ recommend that you use the OTIO SerializableCollection data type in this case so
 file should guard against unexpected top level types and fail gracefully.
 Note also, that this is the reason that there is no top level file format version in OTIO. Each data type has a version instead to allow for more granular versioning.
 
-Each OTIO object has a "OTIO_SCHEMA" key/value pair that identifies the OTIO data type and version of that type.
+Each OTIO object has an `"OTIO_SCHEMA"` key/value pair that identifies the OTIO data type and version of that type.
 For example `"OTIO_SCHEMA": "Timeline.1"` or `"OTIO_SCHEMA": "Clip.5"`. This allows future versions of OTIO to change the serialization details of each data type
 independently and introduce new data types over time. (TODO: Link to discussion on schema versioning.)
 
