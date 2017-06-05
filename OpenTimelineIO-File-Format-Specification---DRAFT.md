@@ -53,6 +53,8 @@ Timeline "my timeline"
       Clip "credits"
 ```
 
+In order to make the tree structure easy to traverse, we use the name "children" for the list of child objects in each parent (except for Timeline's "tracks").
+
 ## Metadata
 
 TODO: Explain how metadata works and why we do it that way.
