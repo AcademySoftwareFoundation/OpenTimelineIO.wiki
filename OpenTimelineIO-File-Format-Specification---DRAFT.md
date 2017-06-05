@@ -38,6 +38,21 @@ OTIO JSON files are typically formatted with indentation to make them easier to 
 readability which makes debugging much easier. Since human readablility and ease of use are explicit goals of the OpenTimelineIO project, we recommend that you
 do not minify OTIO JSON unless absolutely necessary. If file size is really important, you should probably gzip them instead.
 
+## Nesting 
+
+A Timeline has one child, called "tracks" which is a Stack. Each of that Stack's children is a Sequence. From there on down each child can be any of these types: Clip, Filler, Stack, Sequence.
+
+In a simple case with one track of 3 clips, you have:
+
+```
+Timeline "my timeline"
+  Stack "tracks"
+    Sequence "video track"
+      Clip "intro"
+      Clip "main"
+      Clip "credits"
+```
+
 ## Metadata
 
 TODO: Explain how metadata works and why we do it that way.
