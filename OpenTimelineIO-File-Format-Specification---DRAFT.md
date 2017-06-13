@@ -225,7 +225,7 @@ Specifically, "tracks" should probably be "children" to conform with the other c
 * children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
 * metadata (dict)
 * kind (string enumeration SequenceKind.Video, etc.)
-* source_range (TimeRange)
+* source_range (TimeRange, may be null)
 * effects (list of Effect)
 * markers (list of Markers)
 
@@ -233,26 +233,30 @@ Specifically, "tracks" should probably be "children" to conform with the other c
 * name (string)
 * children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
 * metadata (dict)
-* source_range (TimeRange)
+* source_range (TimeRange, may be null)
 * effects (list of Effect)
 * markers (list of Markers)
 
 ### Clip
 * name (string)
 * metadata (dict)
-* source_range (TimeRange)
+* source_range (TimeRange, may be null)
 * effects (list of Effect)
 * markers (list of Markers)
-* media_reference (MediaReference)
+* media_reference (MediaReference, may be null)
 
 ### MediaReference
-TODO:
+* name (string)
+* available_range (TimeRange, may be null)
+* metadata (dict)
 
 ### RationalTime
-TODO:
+* value (double)
+* rate (double)
 
 ### TimeRange
-TODO:
+* start_time (RationalTime)
+* duration (RationalTime)
 
 
 TODO: Also Composition, SerializableObject, etc?
