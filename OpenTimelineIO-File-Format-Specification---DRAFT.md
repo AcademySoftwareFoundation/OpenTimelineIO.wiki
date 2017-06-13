@@ -212,7 +212,9 @@ TODO: Explain how metadata works and why we do it that way.
 
 Each OTIO data type (schema) defines its own key/value pairs. Here are the details of each.
 
-### Timeline
+This list has the expanded fields of each concrete object type that you are likely to encounter in an OTIO file. It does not have the intermediate parent classes (Composition, Item, SerializableObject, etc.)
+
+### Timeline.1
 * name (string)
 * tracks (Stack)
 * global_start_time (RationalTime)
@@ -220,7 +222,7 @@ Each OTIO data type (schema) defines its own key/value pairs. Here are the detai
 NOTE: Timeline is a bit of an odd class and may change in the future...
 Specifically, "tracks" should probably be "children" to conform with the other classes. Also it might just collapse into Stack instead of having a Stack within it. Also, global_start_time is a bit odd compared to the Composable objects.
 
-### Sequence
+### Sequence.1
 * name (string)
 * children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
 * metadata (dict)
@@ -229,7 +231,7 @@ Specifically, "tracks" should probably be "children" to conform with the other c
 * effects (list of Effect)
 * markers (list of Markers)
 
-### Stack
+### Stack.1
 * name (string)
 * children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
 * metadata (dict)
@@ -237,7 +239,7 @@ Specifically, "tracks" should probably be "children" to conform with the other c
 * effects (list of Effect)
 * markers (list of Markers)
 
-### Clip
+### Clip.1
 * name (string)
 * metadata (dict)
 * source_range (TimeRange, may be null)
@@ -245,18 +247,29 @@ Specifically, "tracks" should probably be "children" to conform with the other c
 * markers (list of Markers)
 * media_reference (MediaReference, may be null)
 
-### MediaReference
+### MediaReference.1
 * name (string)
 * available_range (TimeRange, may be null)
 * metadata (dict)
 
-### RationalTime
+### Filler.1
+* name (string)
+* metadata (dict)
+* source_range (TimeRange, may be null)
+* effects (list of Effect)
+* markers (list of Markers)
+
+### Transition.1
+* name (string)
+* metadata (dict)
+* transition_type (string)
+* in_offset (TimeRange)
+* out_offset (TimeRange)
+
+### RationalTime.1
 * value (double)
 * rate (double)
 
-### TimeRange
+### TimeRange.1
 * start_time (RationalTime)
 * duration (RationalTime)
-
-
-TODO: Also Composition, SerializableObject, etc?
