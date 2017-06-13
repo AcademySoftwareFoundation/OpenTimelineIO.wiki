@@ -213,16 +213,37 @@ TODO: Explain how metadata works and why we do it that way.
 Each OTIO data type (schema) defines its own key/value pairs. Here are the details of each.
 
 ### Timeline
-TODO:
+* name (string)
+* tracks (Stack)
+* global_start_time (RationalTime)
+* metadata (dict)
+NOTE: Timeline is a bit of an odd class and may change in the future...
+Specifically, "tracks" should probably be "children" to conform with the other classes. Also it might just collapse into Stack instead of having a Stack within it. Also, global_start_time is a bit odd compared to the Composable objects.
 
 ### Sequence
-TODO:
+* name (string)
+* children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
+* metadata (dict)
+* kind (string enumeration SequenceKind.Video, etc.)
+* source_range (TimeRange)
+* effects (list of Effect)
+* markers (list of Markers)
 
 ### Stack
-TODO:
+* name (string)
+* children (any Composable objects, like Clip, Transition, Filler, Stack, Sequence)
+* metadata (dict)
+* source_range (TimeRange)
+* effects (list of Effect)
+* markers (list of Markers)
 
 ### Clip
-TODO:
+* name (string)
+* metadata (dict)
+* source_range (TimeRange)
+* effects (list of Effect)
+* markers (list of Markers)
+* media_reference (MediaReference)
 
 ### MediaReference
 TODO:
