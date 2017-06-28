@@ -49,3 +49,10 @@ For example:
             name=in_clip.name + "_tweaked",
             metadata=d
         )
+
+# For Testing
+
+The otioconvert.py script has a --media-linker argument you can use to test out your media linker (once its on the path).
+
+    env OTIO_PLUGIN_MANIFEST_PATH=mymanifest.otio.json:$OTIO_PLUGIN_MANIFEST_PATH bin/otioconvert.py -i somefile.edl --media-linker="awesome_studios_media_linker" -o /var/tmp/test.otio
+
