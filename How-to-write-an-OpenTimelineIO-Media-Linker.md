@@ -30,5 +30,5 @@ To create a new OTIO Adapter, you need to create a file mymedialinker.py. Then a
             ]
         }
           
-Then you need to add this manifest to your OTIO_PLUGIN_MANIFEST_PATH environment variable (which is ":" separated).
+Then you need to add this manifest to your `$OTIO_PLUGIN_MANIFEST_PATH` environment variable (which is ":" separated).
 
