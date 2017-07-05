@@ -1,3 +1,8 @@
+**Status: Done**
+This use case is in active use at Pixar (Coco, Incredibles 2, etc.)
+
+## Summary:
+
 Artists working on the animation or visual effects for shots in a sequence often want to view their in-progress work in the context of a current cut of the film. This could be accomplished by importing their latest renders into the editing system, but that often involves many steps (e.g. transcoding, cutting the clips into the editing system, etc.) Instead, the artists would like to preview the cut with their latest work spliced in at their desk.
 
 ## Workflow:
@@ -25,5 +30,5 @@ Artists working on the animation or visual effects for shots in a sequence often
     - OTIO to RV Session file via adapter (done) (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/64)
     - RV Plugin that uses OTIO to read an EDL (Pixar has use-case specific code for this) (done)
 - Relinking
-    - Relinking the whole EDL to segments of the full sequence QuickTime movie. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 )
-    - Relinking of individual clips to renders of those shots. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 )
+    - Relinking the whole EDL to segments of the full sequence QuickTime movie. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 ) (done)
+    - Relinking of individual clips to renders of those shots. (see https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/94 ) (done)
