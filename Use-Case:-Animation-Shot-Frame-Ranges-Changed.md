@@ -8,20 +8,20 @@ Animation delivers the first pass of 100 shots to editorial. Editorial makes an 
 - EDL reading
     - Clip names for video track
     - Source frame range for each clip
-    - Timing effects
-- AAF reading
+    - Timing effects (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/39)
+- AAF reading (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/1)
     - Clip names across all video tracks, subclips, etc.
     - Source frame range for each clip
     - Timing effects
-- Timeline should include
+- Timeline should include (done)
     -  a Stack of tracks, each of which is a Sequence
-- Sequence should include
+- Sequence should include (done)
     - a list of Clips
-- Clips should include
+- Clips should include (done)
     - Name
     - Metadata
     - Timing effects
-- Timing effects
+- Timing effects (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/39)
     - Source frame range of each clip as effected by timing effects.
 - Composition
     - Clips in lower tracks that are obscured (totally or partially) by overlapping clips in higher tracks are considered trimmed or hidden.
