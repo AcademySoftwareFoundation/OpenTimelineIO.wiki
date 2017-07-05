@@ -11,20 +11,20 @@ When the editor wants to request a new shot with a new camera angle or new anima
 
 ## Features Needed in OTIO:
 
-- EDL reading
+- EDL reading (done)
     - Clip names across all tracks
-- AAF reading
+- AAF reading (https://github.com/PixarAnimationStudios/OpenTimelineIO/issues/1)
     - Clip names across all tracks, subclips, etc.
-- Timeline should include
+- Timeline should include (done)
     -  a Stack of tracks, each of which is a Sequence
-- Sequence should include
+- Sequence should include (done)
     - a list of Clips
-- Clips should include
+- Clips should include (done)
     - Name
     - Metadata
 
 ## Features of Python Script:
 
-- Use OTIO to read the EDL or AAF.
-- Iterate through every Clip in the Timeline, printing its name.
+- Use OTIO to read the EDL or AAF. (done)
+- Iterate through every Clip in the Timeline, printing its name. (done)
 - Compare these names to the shots in a production tracking system.
