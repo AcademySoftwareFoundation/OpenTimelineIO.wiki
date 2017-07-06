@@ -50,6 +50,7 @@ Once you are happy with your change, you can verify that the change didn't cause
 
 ```
 make test
+make lint
 ```
 
 If all the tests pass and you'd like to send your change in for consideration, push it to your remote repo:
