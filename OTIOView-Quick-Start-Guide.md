@@ -21,6 +21,7 @@ https://github.com/PixarAnimationStudios/OpenTimelineIO/releases
 ## From Source
 
 In a shell, type:
+
     # cd to directory you want to be the parent of the OpenTimelineIO source directory
     git clone git@github.com:PixarAnimationStudios/OpenTimelineIO.git OpenTimelineIO
 
