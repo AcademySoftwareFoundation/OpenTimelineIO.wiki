@@ -4,7 +4,7 @@ OTIO supports clips, timing, tracks, transitions, markers, metadata, etc. but no
 
 ## Links:
 * [[OpenTimelineIO Home Page|http://opentimeline.io/]]
-* [[OpenTimelineIO Github Project|https://github.com/PixarAnimationStudios/OpenTimelineIO]]
+* [[OpenTimelineIO GitHub Project|https://github.com/PixarAnimationStudios/OpenTimelineIO]]
 * [[OpenTimelineIO Discussion Group|https://groups.google.com/forum/#!forum/open-timeline-io]]
 
 ## Documentation:
