@@ -7,5 +7,7 @@ OpenTimelineIO (OTIO) is an API and interchange format for editorial cut informa
 
 ## Documentation:
 * [[Use Cases]]
-* [[How to Write an OpenTimelineIO Adapter]]
+* Writing Plugins
+** [[How to Write an OpenTimelineIO Adapter]]
+** [[How to Write an OpenTimelineIO Media Linker]]
 * [[Feature Matrix]]
