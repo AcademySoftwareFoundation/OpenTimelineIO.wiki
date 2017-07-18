@@ -1,6 +1,6 @@
 # Overview
 
-OpenTimelineIO is an open source library by Pixar Animation Studios for the interchange of editorial information.  This document describes the structure of the python library.
+OpenTimelineIO is an open source library for the interchange of editorial information.  This document describes the structure of the python library.
 
 To import the library into python:
 `import opentimelineio as otio`
