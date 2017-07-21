@@ -13,9 +13,11 @@ The otio.adapters module will look at the file extension (in this case ".edl" or
 
 Note that the OTIO JSON format is treated like an adapter as well. The ".otio" format is the only format that is lossless. It can store and retrieve all of the objects, metadata and features available in OpenTimelineIO. Other formats are lossy - they will only store and retrieve features that are supported by that format (and by the adapter implementation). Some adapters may choose to put extra information, not supported by OTIO, into metadata on any OTIO object.
 
-## Registering Your Adapter
+## Registering Your Contrib Adapter
 
-To create a new OTIO Adapter, you need to create a file `myadapter.py` in the `opentimelineio/adapters` folder. Then add an entry to `builtin_adapters.plugin_manifest.json` that registers your new adapter.
+To create a new contrib OTIO Adapter, you need to create a file `myadapter.py` in the `contrib/adapters` folder. Then add an entry to `contrib/adapters/contrib_adapters.plugin_manifest.json` that registers your new adapter.  Note that contrib adapters are community supported, and not supported by the OTIO team.  They must still however provide unit tests and pass both testing and lifting before they are accepted into the repository.
+
+Alternatively, if you are creating a site specific adapter that you do _not_ intend to share with the community, you can create your `myadapter.py` file anywhere.  In this case, you must create a `mysite.plugin_manifest.json` (with an entry like the below example that points at `myadapter.y`) and then put the path to your `mystic.plugin_manifest.json` on your `$OTIO_OTIO_PLUGIN_MANIFEST_PATH` environment variable, which is ":" separated.
 
 For example, to register `myadapter.py` that supports files with a `.myext` file extension:
 ```
@@ -28,7 +30,7 @@ For example, to register `myadapter.py` that supports files with a `.myext` file
         },
 ```
 
-Currently (as of OTIO Alpha 2) only execution_scope "in process" is supported, and built-in adapters should be pure-Python with no external dependencies. If your adapter needs to pull in other dependencies, then you can register it in a separate plugin manifest located via the $OTIO_PLUGIN_MANIFEST_PATH environment variable. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+Currently (as of OTIO Alpha 2) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
 
 ## Required Functions
 
@@ -160,3 +162,7 @@ def export_timeline(timeline):
       c = result.AddClip(clip.name, ...)
   return result
 ```
+
+# Examples
+
+OTIO includes a number of "core" (supported by the core team) adapters in `opentimelineio/adapters` as well as a number of community supported adapters in `contrib/adapters`.
