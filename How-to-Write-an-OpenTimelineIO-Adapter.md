@@ -15,9 +15,9 @@ Note that the OTIO JSON format is treated like an adapter as well. The ".otio" f
 
 ## Registering Your Contrib Adapter
 
-To create a new contrib OTIO Adapter, you need to create a file `myadapter.py` in the `contrib/adapters` folder. Then add an entry to `contrib/adapters/contrib_adapters.plugin_manifest.json` that registers your new adapter.  Note that contrib adapters are community supported, and not supported by the OTIO team.  They must still however provide unit tests and pass both testing and lifting before they are accepted into the repository.
+To create a new contrib OTIO Adapter, you need to create a file `myadapter.py` in the `contrib/adapters` folder. Then add an entry to `contrib/adapters/contrib_adapters.plugin_manifest.json` that registers your new adapter.  Note that contrib adapters are community supported, and not supported by the OTIO team.  They must still provide unit tests and pass both testing and linting before they are accepted into the repository.
 
-Alternatively, if you are creating a site specific adapter that you do _not_ intend to share with the community, you can create your `myadapter.py` file anywhere.  In this case, you must create a `mysite.plugin_manifest.json` (with an entry like the below example that points at `myadapter.y`) and then put the path to your `mystic.plugin_manifest.json` on your `$OTIO_OTIO_PLUGIN_MANIFEST_PATH` environment variable, which is ":" separated.
+Alternately, if you are creating a site specific adapter that you do _not_ intend to share with the community, you can create your `myadapter.py` file anywhere.  In this case, you must create a `mysite.plugin_manifest.json` (with an entry like the below example that points at `myadapter.py`) and then put the path to your `mysite.plugin_manifest.json` on your `$OTIO_OTIO_PLUGIN_MANIFEST_PATH` environment variable, which is ":" separated.
 
 For example, to register `myadapter.py` that supports files with a `.myext` file extension:
 ```
@@ -30,7 +30,7 @@ For example, to register `myadapter.py` that supports files with a `.myext` file
         },
 ```
 
-Currently (as of OTIO Alpha 2) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+Currently (as of OTIO Alpha 5) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
 
 ## Required Functions
 
@@ -53,7 +53,7 @@ def write_to_file(input_otio, filepath):
   return
 ```
 
-If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`. (TODO: is the opposite true also?)
+If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`.
 
 ## Constructing a Timeline
 
@@ -139,7 +139,7 @@ def write_to_string(input_otio):
 
 More complex timelines will contain multiple tracks and nested sequences. OTIO supports nesting via the abstract Composition class, with two concrete subclasses, Sequence and Stack. In general a Composition has children, each of which is an Item. Since Composition is also a subclass of Item, they can be nested arbitrarily.
 
-In typical usage, you are likely to find that a Timeline has a Stack (the property called 'tracks'), and each item within that Stack is a Sequence. Each item within a Sequence will usually be a Clip or Filler.
+In typical usage, you are likely to find that a Timeline has a Stack (the property called 'tracks'), and each item within that Stack is a Sequence. Each item within a Sequence will usually be a Clip, Transition or Gap. If you don't support Transitions, you can just skip them and the overall timing of the Sequence should still work.
 
 If the format your adapter supports allows arbitrary nesting, then you should traverse the composition in a general way, like this:
 ```
