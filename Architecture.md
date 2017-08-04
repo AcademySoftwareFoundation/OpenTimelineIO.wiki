@@ -15,7 +15,7 @@ The most interesting pieces of OTIO to a developer integrating OTIO into another
 
 ## otio.schema
 
-The in-memory OTIO representation data model is rooted at an `otio.shema.Timeline` which has a member `.tracks` which is a `otio.schema.Stack` of `otio.schema.Sequences`, which contain either `otio.schema.Clip` or `otio.shema.Filler`.  The `otio.schema.Clip` objects can reference media through a `otio.media_reference.External` or indicate that they are missing a reference to real media with a `otio.media_reference.MissingReference`.  All objects have a metadata dictionary for blind data.
+The in-memory OTIO representation data model is rooted at an `otio.shema.Timeline` which has a member `.tracks` which is a `otio.schema.Stack` of `otio.schema.Sequences`, which contain either `otio.schema.Clip` or `otio.shema.Gap`.  The `otio.schema.Clip` objects can reference media through a `otio.media_reference.External` or indicate that they are missing a reference to real media with a `otio.media_reference.MissingReference`.  All objects have a metadata dictionary for blind data.
 
 Schema composition objects (`otio.schema.Stack` and `otio.schema.Sequence`) implement the python mutable sequence API.  A simple script that prints out each shot might look like:
 
@@ -48,10 +48,21 @@ for clip in tl.each_clip():
 A clip may set its timing information (which is used to determine its `duration()`) by configuring either its:
 - `.media_reference.available_range`
  This is the range of the available media that can be cut in.  So for example, frames 10-100 have been rendered and prepared for editorial.
-- `.source_range` 
+- `.trimmed_range` 
  The range of media that is cut into the sequence, in the space of the available range (if it is set). In other words, it further truncates the available_range.
 
+You may query the `available_range` and `trimmed_range` via accessors on the `Clip()` itself, for example:
+```
+cl.trimmed_range()
+cl.available_range() # == cl.media_reference.available_range
+```
+
 A clip must have at least one set or else its duration is not computable.
+
+```
+cl.duration()
+CannotComputeAvailableRangeError: No available_range set on media reference on clip: Clip("example", External("file:///example.mov"), None, {})
+```
 
 ## otio.opentime
 
@@ -82,6 +93,10 @@ The native format serialization (`.otio` files) is handled via the "otio_json" a
 In most cases you don't need to worry about adapter names, just use `otio.adapters.read_from_file` and `otio.adapters.write_to_file` and it will figure out which one to use based on the filename extension.
 
 For more information, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-Write-an-OpenTimelineIO-Adapter
+
+The adapters functions also optionally allow you to specify a media linker to be run after the adapter, either via the `media_linker_name` argument or via the `OTIO_DEFAULT_MEDIA_LINKER` environment variable.  You can also turn the media linker explicitly off by setting the `media_linker_name` argument to `otio.media_linker.MediaLinkingPolicy.DoNotLinkMedia`.
+
+For more information about media linkers, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-write-an-OpenTimelineIO-Media-Linker
 
 # Example Scripts
 
