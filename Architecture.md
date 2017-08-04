@@ -13,6 +13,9 @@ The most interesting pieces of OTIO to a developer integrating OTIO into another
      Classes and utility functions for representing time, time ranges and time transforms.
 - `otio.adapters`: modules that can read and or write to or from an on-disk format and the in-memory OTIO representation.
 
+Additionally, for developers integrating OTIO into a studio pipeline:
+- `otio.media_linker`: plugin system for writing studio or workflow specific media linkers that run after adapters read files
+
 ## otio.schema
 
 The in-memory OTIO representation data model is rooted at an `otio.shema.Timeline` which has a member `.tracks` which is a `otio.schema.Stack` of `otio.schema.Sequences`, which contain either `otio.schema.Clip` or `otio.shema.Gap`.  The `otio.schema.Clip` objects can reference media through a `otio.media_reference.External` or indicate that they are missing a reference to real media with a `otio.media_reference.MissingReference`.  All objects have a metadata dictionary for blind data.
