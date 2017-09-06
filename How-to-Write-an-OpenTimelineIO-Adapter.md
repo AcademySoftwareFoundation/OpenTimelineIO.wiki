@@ -37,20 +37,20 @@ Currently (as of OTIO Alpha 5) only execution_scope "in process" is supported. I
 Each adapter must implement at least one of these functions:
 ```
 def read_from_file(filepath):
-  ...
-  return timeline
+    ...
+    return timeline
 
 def read_from_string(input_str):
-  ...
-  return timeline
+    ...
+    return timeline
 
 def write_to_string(input_otio):
-  ...
-  return text
+    ...
+    return text
 
 def write_to_file(input_otio, filepath):
-  ...
-  return
+    ...
+    return
 ```
 
 If your format is text-based, then we recommend that you implement `read_from_string` and `write_to_string`. The adapter module will automatically wrap these and allow users to call `read_from_file` and `write_to_file`.
