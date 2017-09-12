@@ -17,6 +17,7 @@ Cons:
 
 * Extremely boilerplate heavy
 * Have to manually build every part of the binding
+* For users of boost, the bindings won't be directly compatible with boost bindings.
 
 # Boost-Python
 
@@ -25,7 +26,7 @@ link: [Boost-python](http://www.boost.org/doc/libs/1_64_0/libs/python/doc/html/i
 Pros:
 
 * High level binding
-* Established, familiarity around the industry
+* Established, familiarity around the industry, reasonably popular
 
 Cons:
 
