@@ -16,7 +16,8 @@ Cons:
 
 * Extremely boilerplate heavy
 * Have to manually build every part of the binding
-* For users of boost, the bindings won't be directly compatible with boost bindings.
+* For users of boost, the bindings won't be directly compatible with boost bindings. 
+* Error prone: less type-safe and the reference counting must be manually done
 
 # Boost-Python
 
