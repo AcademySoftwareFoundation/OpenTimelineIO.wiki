@@ -11,7 +11,6 @@ link: [Python C-API](https://docs.python.org/2/c-api/index.html)
 Pros:
 
 * No extra dependencies
-* Control over how the binding functions
 
 Cons:
 
