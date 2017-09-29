@@ -41,4 +41,4 @@ By default, when you install OTIO you will only get the "Core" adapters, which i
 
 From the OpenTimelineIO directory, you should now be able to run:
 
-    bin/otioview.py -i path/to/your/file.edl
+    bin/otioview.py path/to/your/file.edl
