@@ -1,8 +1,8 @@
 # Overview
 
-The current python implementation of OTIO has been super helpful for defining the library and getting studio needs settled, but in order to integrate the library into vendor tools, a C/C++ implementation is required.  We don't want to give up the python API, however, so the plan is to port the library to C/C++ with a python wrapper that implements an interface to the library as it currently stands; existing code shouldn't notice the switch.  We can use the existing unit tests to vet the implementation and make sure that it matches the python API.
+The current python implementation of OTIO has been super helpful for defining the library and getting studio needs settled, but in order to integrate the library into vendor tools, a C/C++ implementation is required.  We don't want to give up the Python API, however, so the plan is to port the library to C/C++ with a Python wrapper that implements an interface to the library as it currently stands; existing Python code shouldn't notice the switch.  We can use the existing unit tests to vet the implementation and make sure that it matches the Python API.
 
-There are several options for how to wrap C/C++ in python, the intent of this wiki is to discuss the options we see and their pros/cons.
+There are several options for how to wrap C/C++ in Python, the intent of this wiki is to discuss the options we see and their pros/cons.
 
 # Python C-API
 
@@ -46,3 +46,18 @@ Cons:
 
 * For users of boost, the bindings won't be directly compatible with boost bindings.
 * Newer and less established than other options.
+
+# Conclusion
+
+After talking with several vendors, studios, and participants, we have concluded that we will make this:
+
+* C++ Implementation of OTIO (following VFX Platform CY2017 standard C++11)
+* Pybind11 Bindings
+* To support other languages will make a `extern "C"` wrapper around the C++ API
+
+This will replace the current pure-Python implementation, attempting to match the current Python API as much as possible, so that existing Python programs that use OTIO should not need to be modified to make the switch.
+
+We will try to make this a smooth transition, by starting with `opentime` and working out to the rest of the API.
+
+Also, in the future, we will likely provide Boost Python bindings to the C++ API for applications that already use Boost Python.
+
