@@ -97,9 +97,13 @@ In most cases you don't need to worry about adapter names, just use `otio.adapte
 
 For more information, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-Write-an-OpenTimelineIO-Adapter
 
-The adapters functions also optionally allow you to specify a media linker to be run after the adapter, either via the `media_linker_name` argument or via the `OTIO_DEFAULT_MEDIA_LINKER` environment variable.  You can also turn the media linker explicitly off by setting the `media_linker_name` argument to `otio.media_linker.MediaLinkingPolicy.DoNotLinkMedia`.
+## otio.media_linkers
 
-For more information about media linkers, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-write-an-OpenTimelineIO-Media-Linker
+Media linkers run on the otio file after an adapter calls `.read_from_file` or `.read_from_string`.  They are intended to replace media references that exist after the adapter runs (which depending on the adapter are likely to be `MissingReference`) with ones that point to valid files in the local system.  Since media linkers are plugins, they can use proprietary knowledge or context and do not need to be part of OTIO itself.
+
+You may also specify a media linker to be run after the adapter, either via the `media_linker_name` argument to `.read_from_file` or `.read_from_string` or via the `OTIO_DEFAULT_MEDIA_LINKER` environment variable.  You can also turn the media linker off completely by setting the `media_linker_name` argument to `otio.media_linker.MediaLinkingPolicy.DoNotLinkMedia`.
+
+For more information about writing media linkers, see: https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-write-an-OpenTimelineIO-Media-Linker
 
 # Example Scripts
 
