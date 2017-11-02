@@ -48,11 +48,17 @@ for clip in tl.each_clip():
 
 ## Time on otio.schema.Clip
 
-A clip may set its timing information (which is used to determine its `duration()`) by configuring either its:
+A clip may set its timing information (which is used to compute its `duration()` or its `trimmed_range()`) by configuring either its:
 - `.media_reference.available_range`
  This is the range of the available media that can be cut in.  So for example, frames 10-100 have been rendered and prepared for editorial.
-- `.trimmed_range` 
+- `.source_range` 
  The range of media that is cut into the sequence, in the space of the available range (if it is set). In other words, it further truncates the available_range.
+
+A clip must have at least one set or else its duration is not computable.
+```
+cl.duration()
+CannotComputeAvailableRangeError: No available_range set on media reference on clip: Clip("example", External("file:///example.mov"), None, {})
+```
 
 You may query the `available_range` and `trimmed_range` via accessors on the `Clip()` itself, for example:
 ```
@@ -60,12 +66,12 @@ cl.trimmed_range()
 cl.available_range() # == cl.media_reference.available_range
 ```
 
-A clip must have at least one set or else its duration is not computable.
+Generally, if you want to know the range of a clip, we recommend using the `.trimmed_range()` method, since this takes both the `media_reference.available_range` and the `.source_range` into consideration.
 
-```
-cl.duration()
-CannotComputeAvailableRangeError: No available_range set on media reference on clip: Clip("example", External("file:///example.mov"), None, {})
-```
+## Time On Clips in Containers
+
+Additionally, if you want to know the time of a clip in the context of a container, you can use the local:
+`.trimmed_range_in_parent()` method, or a parent's `.trimmed_range_of_child()`.  These will additionally take into consideration the `.source_range` of the parent container, if it is set.  They return a range in the space of the specified parent container.
 
 ## otio.opentime
 
