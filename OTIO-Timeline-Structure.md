@@ -3,7 +3,7 @@ clips, gaps, and transitions. This document is meant to clarify how these
 objects nest within each other, and how they work together to represent a 
 spliced and composited audio/video composition.
 
-# Example 1: Simple Cut List
+# Simple Cut List
 
 Let’s start with a simple cut list of a few clips. This is stored as a 
 single Timeline with a single Track which contains several Clips, spliced 
@@ -64,7 +64,7 @@ will sum up the trimmed lengths of its children. In later examples, we
 will see cases where a Track or Stack is trimmed by setting a source_range, 
 but in this example they are not trimmed.
 
-# Example 2: Transitions
+# Transitions
 
 A Transition is a visual effect, like a cross dissolve or wipe, that blends
 two adjacent items on the same track. The most common case is a fade or
@@ -102,7 +102,7 @@ note that a Gap is meant to be transparent, so you may need to consider
 using a Clip with a GeneratorReference if you require solid black or any
 other solid color.
 
-# Example 3: Multiple Tracks
+# Multiple Tracks
 
 A more typical timeline will include multiple video tracks. In Figure 3, 
 the top-level Stack now contains Track-001, Track-002, and Track-003 which 
@@ -129,7 +129,7 @@ at the end. If you wanted Track-003 to be the same length, then you could
 extend the duration of its source_range to the desired length. In both 
 cases, the trimmed_range() will be the same. (TODO: Verify this)
 
-# Example 4: Nested Compositions
+# Nested Compositions
 
 The children of a Track can be any Composable object, which includes 
 Clips, Gaps, Tracks, Stacks, and Transitions. In Figure 4 we see an 
