@@ -72,7 +72,7 @@ cross-dissolve between two clips, but OTIO supports transitions between
 any two composable items (Clips, Gaps, or nested Tracks or Stacks).
 
 *Figure 2 - Transitions*
-[[/images/OTIO_transitions.png|Figure 2 - Transitions]]
+[[/images/OTIO_transitions_diagram.png|Figure 2 - Transitions]]
 
 In Figure 2, there is a Transition between Clip-002 and Clip-003. The in_offset
 and out_offset of the Transition specify how much media from the adjacent
