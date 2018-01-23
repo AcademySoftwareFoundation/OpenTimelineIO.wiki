@@ -9,7 +9,7 @@ Let’s start with a simple cut list of a few clips. This is stored as a
 single Timeline with a single Track which contains several Clips, spliced 
 end-to-end.
 
-Figure 1 - Simple Cut List
+*Figure 1 - Simple Cut List*
 [[/images/OTIO_simple_cut_list_diagram.png|Figure 1 - Simple Cut List]]
 
 Since a Timeline can hold multiple Tracks, it always has a top-level Stack 
@@ -64,15 +64,53 @@ will sum up the trimmed lengths of its children. In later examples, we
 will see cases where a Track or Stack is trimmed by setting a source_range, 
 but in this example they are not trimmed.
 
-#Example 2: Multiple Tracks
+# Example 2: Transitions
 
-A more typical timeline will include multiple video tracks. In Figure 2, 
+A Transition is a visual effect, like a cross dissolve or wipe, that blends
+two adjacent items on the same track. The most common case is a fade or
+cross-dissolve between two clips, but OTIO supports transitions between
+any two composable items (Clips, Gaps, or nested Tracks or Stacks).
+
+*Figure 2 - Transitions*
+[[/images/OTIO_transitions.png|Figure 2 - Transitions]]
+
+In Figure 2, there is a Transition between Clip-002 and Clip-003. The in_offset
+and out_offset of the Transition specify how much media from the adjacent
+clips is used by the transition.
+
+Notice that the Transition itself does not make Track-001 any shorter or
+longer. If a playback tool is not able to render a transition, it may
+simply ignore transitions and the overall length of the timeline will
+not be affected.
+
+In Figure 2, the Transition's in_offset of 2 frames means that
+frames 1 and 2 of Clip-003 are used in the cross dissolve.
+The out_offset of 3 frames means that frames 8, 9, 10 of Clip-002 are used.
+Notice that Media-002's available_range is 2 frames too short to
+satisfy the desired length of the cross-dissolve. OTIO does not
+specify what a playback tool might display in this case.
+
+A transition's in_offset and out_offset are not allowed to extend beyond
+the duration of the adjacent clips. If a clip has transitions at both
+ends, the two transitions are not allowed to overlap. Also, you cannot
+place two transitions next to each other in a track; there must be a
+composable item between them.
+
+A fade to or from black will often be represented as a transition
+to or from a Gap, which can be 0 duration. If multiple tracks are present
+note that a Gap is meant to be transparent, so you may need to consider
+using a Clip with a GeneratorReference if you require solid black or any
+other solid color.
+
+# Example 3: Multiple Tracks
+
+A more typical timeline will include multiple video tracks. In Figure 3, 
 the top-level Stack now contains Track-001, Track-002, and Track-003 which 
-contain some Clips and Gaps. Figure 2 also shows a flattened copy of the 
+contain some Clips and Gaps. Figure 3 also shows a flattened copy of the 
 timeline to illustrate how multitrack composition works.
 
-Figure 2 - Multiple Tracks
-[[/images/OTIO_multiple_tracks_diagram.png|Figure 2 - Multiple Tracks]]
+*Figure 3 - Multiple Tracks*
+[[/images/OTIO_multiple_tracks_diagram.png|Figure 3 - Multiple Tracks]]
 
 The Gap in Track-001 is 4 frames long, and the track below, Track-002, has 
 frames 102-105 of Clip-003 aligned with the Gap above, so those frames 
@@ -91,14 +129,14 @@ at the end. If you wanted Track-003 to be the same length, then you could
 extend the duration of its source_range to the desired length. In both 
 cases, the trimmed_range() will be the same. (TODO: Verify this)
 
-# Example 3: Nested Compositions
+# Example 4: Nested Compositions
 
 The children of a Track can be any Composable object, which includes 
-Clips, Gaps, Tracks, Stacks, and Transitions. In Figure 3 we see an 
+Clips, Gaps, Tracks, Stacks, and Transitions. In Figure 4 we see an 
 example of a Stack nested within a Track.
 
-Figure 3 - Nested Compositions
-[[/images/OTIO_nested_compositions_diagram.png|Figure 3 - Nested Compositions]]
+*Figure 4 - Nested Compositions*
+[[/images/OTIO_nested_compositions_diagram.png|Figure 4 - Nested Compositions]]
 
 In this example, the top-level Stack contains only one Track. Track-001 
 contains four children, Clip-001, Nested Stack, Gap, and Clip-004. By 
