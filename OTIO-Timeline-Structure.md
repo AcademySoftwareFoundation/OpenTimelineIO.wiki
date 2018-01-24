@@ -16,7 +16,7 @@ Since a `Timeline` can hold multiple tracks, it always has a top-level `Stack`
 object to hold its `Track` children. In this case, that `Stack` has just one
 `Track`, named “Track-001”.
 
-Within Track-001, there are four `Clip` objects, named "Clip-001", "Clip-002", 
+Within "Track-001", there are four `Clip` objects, named "Clip-001", "Clip-002", 
 "Clip-003", and "Clip-004". Each `Clip` has a corresponding media reference, 
 "Media-001", "Media-002", etc.
 
