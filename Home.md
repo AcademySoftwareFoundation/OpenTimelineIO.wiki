@@ -11,6 +11,7 @@ OTIO supports clips, timing, tracks, transitions, markers, metadata, etc. but no
 ## Documentation:
 * [[Use Cases]]
 * [[Architecture]]
+* [[OTIO Timeline Structure]]
 * [[OTIOView Quick Start Guide]]
 * Writing Plugins
     * [[How to Write an OpenTimelineIO Adapter]]
