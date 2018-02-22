@@ -165,4 +165,4 @@ def export_timeline(timeline):
 
 # Examples
 
-OTIO includes a number of "core" (supported by the core team) adapters in `opentimelineio/adapters` as well as a number of community supported adapters in `contrib/adapters`.
+OTIO includes a number of "core" (supported by the core team) adapters in `opentimelineio/adapters` as well as a number of community supported adapters in `opentimelineio_contrib/adapters`.
