@@ -83,8 +83,8 @@ longer. If a playback tool is not able to render a transition, it may
 simply ignore transitions and the overall length of the timeline will
 not be affected.
 
-In Figure 2, the `Transition`'s in_offset of 2 frames means that frames 1 and 2 of "Clip-003" are used in the cross dissolve.
-The out_offset of 3 frames means that frames 8, 9, 10 of "Clip-002" are used.
+In Figure 2, the `Transition`'s in_offset of 2 frames means that frames 1 and 2 of "Media-003" are used in the cross dissolve.
+The out_offset of 3 frames means that frames 8, 9, 10 of "Media-002" are used.
 Notice that "Media-002"'s available_range is 2 frames too short to
 satisfy the desired length of the cross-dissolve. OTIO does not
 prevent you from doing this, as it may be important for some use cases. OTIO
