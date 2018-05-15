@@ -10,5 +10,5 @@ Markers                   | yes      | yes            | yes     | planned   | pl
 Nesting                   | yes      | no             | yes     | planned   | write-only | flattened |
 Transitions               | yes      | yes            | planned | read-only | write-only | no        |
 Audio/Video Effects       | planned  | needs research | planned | planned   | planned    | no        |
-Speed Effects             | planned  | planned        | planned | planned   | planned    | no        |
+Speed Effects             | yes      | yes            | planned | planned   | planned    | no        |
 Color Decision List (CDL) | metadata | yes            | planned | planned   | planned    | planned   |
