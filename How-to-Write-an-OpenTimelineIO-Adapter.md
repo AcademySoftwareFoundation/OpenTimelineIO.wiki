@@ -30,7 +30,7 @@ For example, to register `myadapter.py` that supports files with a `.myext` file
         },
 ```
 
-Currently (as of OTIO Alpha 5) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+Currently (as of OTIO Beta 8) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
 
 ## Required Functions
 
