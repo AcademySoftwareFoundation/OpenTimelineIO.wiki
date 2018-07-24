@@ -17,20 +17,94 @@ Note that the OTIO JSON format is treated like an adapter as well. The ".otio" f
 
 To create a new contrib OTIO Adapter, you need to create a file `myadapter.py` in the `opentimelineio_contrib/adapters` folder. Then add an entry to `opentimelineio_contrib/adapters/contrib_adapters.plugin_manifest.json` that registers your new adapter.  Note that contrib adapters are community supported, and not supported by the OTIO team.  They must still provide unit tests and pass both testing and linting before they are accepted into the repository.
 
+### Custom Adapters
+
 Alternately, if you are creating a site specific adapter that you do _not_ intend to share with the community, you can create your `myadapter.py` file anywhere.  In this case, you must create a `mysite.plugin_manifest.json` (with an entry like the below example that points at `myadapter.py`) and then put the path to your `mysite.plugin_manifest.json` on your `$OTIO_OTIO_PLUGIN_MANIFEST_PATH` environment variable, which is ":" separated.
 
 For example, to register `myadapter.py` that supports files with a `.myext` file extension:
-```
-        {
-            "OTIO_SCHEMA" : "Adapter.1",
-            "name" : "myadapter",
-            "execution_scope" : "in process",
-            "filepath" : "myadapter.py",
-            "suffixes" : ["myext"]
-        },
+```json
+{
+    "OTIO_SCHEMA" : "Adapter.1",
+    "name" : "myadapter",
+    "execution_scope" : "in process",
+    "filepath" : "myadapter.py",
+    "suffixes" : ["myext"]
+}
 ```
 
-Currently (as of OTIO Alpha 5) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+Currently (as of OTIO Beta 8) only execution_scope "in process" is supported. If your adapter needs to execute non-Python code, then we intend to support execution_scope "external process" in the future.
+
+### Packaging and Sharing Custom Adapters
+
+Adapters may also be organized into their own independent Python project for subsequent [packaging](https://packaging.python.org/tutorials/packaging-projects/#generating-distribution-archives), [distribution](https://packaging.python.org/tutorials/packaging-projects/#uploading-the-distribution-archives) and [installation](https://packaging.python.org/tutorials/packaging-projects/#installing-your-newly-uploaded-package) by [`pip`](https://packaging.python.org/key_projects/#pip). We recommend you organize your project like so:
+```
+.
+├── setup.py
+└── opentimelineio_mystudio
+    ├── __init__.py
+    ├── plugin_manifest.json
+    ├── adapters
+    │   ├── __init__.py
+    │   ├── my_adapter_x.py
+    │   └── my_adapter_y.py
+    └── operations
+        ├── __init__.py
+        └── my_linker.py
+```
+
+With a `setup.py` containing this minimum entry set:
+```python
+from setuptools import setup
+
+setup(
+    name='OpenTimelineMyStudioAdapters',
+    entry_points={
+        'opentimelineio.plugins': 'opentimelineio_mystudio = opentimelineio_mystudio'
+    },
+    package_data={
+        'opentimelineio_mystudio': [
+            'plugin_manifest.json',
+        ],
+    },
+    version='0.0.1',
+    packages=[
+        'opentimelineio_mystudio',
+        'opentimelineio_mystudio.adapters',
+        'opentimelineio_mystudio.operations',
+    ],
+)
+```
+
+And a `plugin_manifest.json` like:
+```json
+{
+    "OTIO_SCHEMA" : "PluginManifest.1",
+    "adapters" : [
+        {
+            "OTIO_SCHEMA" : "Adapter.1",
+            "name" : "adapter_x",
+            "execution_scope" : "in process",
+            "filepath" : "adapters/my_adapter_x.py",
+            "suffixes" : ["xxx"]
+        },
+        {
+            "OTIO_SCHEMA" : "Adapter.1",
+            "name" : "adapter_y",
+            "execution_scope" : "in process",
+            "filepath" : "adapters/my_adapter_y.py",
+            "suffixes" : ["yyy", "why"]
+        }
+    ],
+    "media_linkers" : [
+        {
+            "OTIO_SCHEMA" : "MediaLinker.1",
+            "name" : "my_studios_media_linker",
+            "execution_scope" : "in process",
+            "filepath" : "operations/my_linker.py"
+        }
+    ]
+}
+```
 
 ## Required Functions
 
