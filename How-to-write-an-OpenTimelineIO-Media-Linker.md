@@ -36,6 +36,8 @@ Finally, to specify this linker as the default media linker, set `OTIO_DEFAULT_M
 
     setenv OTIO_DEFAULT_MEDIA_LINKER "awesome_studios_media_linker"
 
+To package and share your media linker, follow [these instructions](https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/How-to-Write-an-OpenTimelineIO-Adapter#packaging-and-sharing-custom-adapters).
+
 # Writing a Media Linker
  
 To write a media linker, write a python file with a "link_media_reference" function in it that takes two arguments: "in_clip" (the clip to try and add a media reference to) and "media_linker_argument_map" (arguments passed from the calling function to the media linker.
