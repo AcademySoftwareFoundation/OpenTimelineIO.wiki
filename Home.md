@@ -3,9 +3,11 @@ OpenTimelineIO (OTIO) is an API and interchange format for editorial cut informa
 OTIO supports clips, timing, tracks, transitions, markers, metadata, etc. but not embedded video or audio. Video and audio media are referenced externally. We encourage 3rd party vendors, animation studios and visual effects studios to work together as a community to provide adaptors for each video editing tool and pipeline.
 
 ## Links:
-* [[OpenTimelineIO Home Page|http://opentimeline.io/]]
-* [[OpenTimelineIO GitHub Project|https://github.com/PixarAnimationStudios/OpenTimelineIO]]
+* [[OpenTimelineIO Home Page |http://opentimeline.io/]]
 * [[OpenTimelineIO Discussion Group|https://groups.google.com/forum/#!forum/open-timeline-io]]
+
+## Quick Start:
+* [[OTIOView Quick Start Guide]]
 
 ## Latest Presentation:
 * [OpenTimelineIO FMX April 2018 Presentation Slides](files/OpenTimelineIO_2018_04_26_FMX_Published.key.pdf)
@@ -14,7 +16,6 @@ OTIO supports clips, timing, tracks, transitions, markers, metadata, etc. but no
 * [[Use Cases]]
 * [[Architecture]]
 * [[OTIO Timeline Structure]]
-* [[OTIOView Quick Start Guide]]
 * Writing Plugins
     * [[How to Write an OpenTimelineIO Adapter]]
     * [[How to Write an OpenTimelineIO Media Linker]]
