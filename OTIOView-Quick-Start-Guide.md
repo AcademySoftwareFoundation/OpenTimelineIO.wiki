@@ -23,6 +23,6 @@ https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/Adapters
 
 # Run OTIOView
 
-From the OpenTimelineIO directory, you should now be able to run:
+Once you have pip installed OpenTimelineIO, you should be able to run:
 
-    bin/otioview.py path/to/your/file.edl
+    otioview path/to/your/file.edl
