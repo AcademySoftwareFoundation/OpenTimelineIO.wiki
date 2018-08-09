@@ -4,11 +4,11 @@ Feature                   | OTIO     | EDL            | FCPXML  | AAF       | RV
 ------------------------- | -------- | -------------- | ------- | --------- | ---------- | --------- |
 Single Track of Clips     | yes      | yes            | yes     | read-only | write-only | yes       |
 Multiple Video Tracks     | yes      | no             | yes     | read-only | write-only | flattened |
-Audio Tracks & Clips      | yes      | needs testing  | yes     | planned   | ?          | yes       |
+Audio Tracks & Clips      | yes      | needs testing  | yes     | read-only | ?          | yes       |
 Gap/Filler                | yes      | yes            | yes     | read-only | yes        | skipped   |
 Markers                   | yes      | yes            | yes     | planned   | planned    | no        |
-Nesting                   | yes      | no             | yes     | planned   | write-only | flattened |
+Nesting                   | yes      | no             | yes     | read-only | write-only | flattened |
 Transitions               | yes      | yes            | planned | read-only | write-only | no        |
 Audio/Video Effects       | planned  | needs research | planned | planned   | planned    | no        |
-Speed Effects             | yes      | yes            | planned | planned   | planned    | no        |
+Speed Effects             | yes      | yes            | planned | read-only | planned    | no        |
 Color Decision List (CDL) | metadata | yes            | planned | planned   | planned    | planned   |
