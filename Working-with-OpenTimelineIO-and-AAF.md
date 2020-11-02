@@ -70,7 +70,7 @@ make our own script.
 In this example, lets say we have new video clips in a folder, but the names don't match
 exactly, since ours are newer renders. Luckily the prefix of the filenames does match, so we can use that. In a real production example, you might have an asset management system to query, or other modules to help find new versions of your clips, but for this example, lets keep things simple by looking at just local files.
 
-[insert steps for fuzzy name natching]
+[insert steps for fuzzy name matching]
 
 Now we want to view our resulting timeline with the updated media.
 
