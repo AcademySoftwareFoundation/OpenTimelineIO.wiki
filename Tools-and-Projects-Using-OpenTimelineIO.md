@@ -10,3 +10,4 @@ OpenTimelineIO is used in a variety of other software and projects. If you know 
 - [speech-edit](https://github.com/ethan-ou/speech-edit) - Automatically cut videos (especially vlogs and talking-head videos) using speech detection.
 - [otio-cookelensmetadata](https://github.com/reinecke/otio-cookelensmetadata) - A proof-of concept OpenTimelineIO adapter for the Cooke LMF lens metadata format.
 - [resolve-otio](https://github.com/eric-with-a-c/resolve-otio) - An OpenTimelineIO plugin for DaVinci Resolve.
+- [Cezanne](http://cezanne.ahead.io/cezanne-studio/) - Media player and review tool.
