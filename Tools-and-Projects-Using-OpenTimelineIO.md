@@ -6,6 +6,7 @@ OpenTimelineIO is used in a variety of other software and projects. If you know 
 - [Cezanne](http://cezanne.ahead.io/cezanne-studio/) - Media player and review tool.
 - [cineSync Play](https://www.ftrack.com/en/cinesync-play) - FTrack's currently in beta frame-accurate player
 - [EditReader](http://www.editreader.co.uk/) - Animatic and animation production timeline manager, tracks timeline changes etc. Supports OTIO input and output in version 4.
+- [ftrack cineSync Play](https://www.ftrack.com/en/cinesync-play) - Frame-accurate playback & review & tool.
 - [heiro-otio](https://github.com/apetrynet/hiero-otio/) - Import and export OpenTimelineIO files directly in Hiero or Nuke Studio.
 - [Kdenlive](https://kdenlive.org/en/about/) - KDE Non-Linear Video Editor - supports OTIO as of [version 20.04](https://kdenlive.org/en/2020/04/kdenlive-20-04-is-out/)
 - [Magla](https://github.com/magnetic-lab/magla) - A free SQL-powered data pipeline for animation and visual-effects freelancers and studios, with an emphasis on dynamically generated OTIO timelines.
