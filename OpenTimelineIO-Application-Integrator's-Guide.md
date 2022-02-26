@@ -4,7 +4,7 @@
 
 OpenTimelineIO (OTIO for short) is an interchange format and API for editorial cut information that strives to be a superset of data models like EDL, ALE, AAF, and FCP 7 XML while providing a data and mental model that is accessible for people familiar with NLE (Non-Linear Editing) software.
 
-Integrating OpenTimelineIO with your applications allows for richer, clearer, and more accessible communication about creative decisions and technical metadata through production, finishing, and delivery. Preserving information like lens metadata, rough color treatments, and notes from the director are just a few ways leveraging OpenTimelineIO can have direct impact on the filmmaking process. What metadata does your application generate that would aid realization of the creative vision down the pipeline?
+Integrating OpenTimelineIO with your applications allows for richer, clearer, and more accessible communication about creative decisions and technical metadata through production, finishing, and delivery. Preserving information like lens metadata, rough color grades, and notes from the director are just a few ways leveraging OpenTimelineIO can have direct impact on the filmmaking process. What metadata does your application generate that could preserve creative vision down the pipeline?
 
 ## Organization
 
@@ -18,7 +18,7 @@ Applications integrating OTIO should rely on one of the implementations provided
 
 OTIO files are designed to be human readable JSON (with some more explicit constraints around numeric types) and work is in progress on the [OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) to ensure they are easy to understand and useful beyond years to come and in to archival status.
 
-While the specification provides in-depth detail about specific schema objects, their usage, and semantic meaning; integrators should avoid creating their own implementation unless there is a really compelling reason to do so. The core implementation provides a lot of subtle behavior that can be time consuming to reproduce and could impact an application's ability to effectively interoperate with OpenTimelineIO.
+While the specification provides detail about specific schema objects, their usage, and semantic meaning; integrators should avoid creating their own implementation unless there is a really compelling reason to do so. The core implementation provides a lot of subtle behavior that can be time consuming to reproduce and could impact an application's ability to effectively interoperate with OpenTimelineIO.
 
 Beyond the main [C++ implementation with Python bindings](http://opentimeline.io), language bindings are available for:
 
@@ -29,14 +29,14 @@ Beyond the main [C++ implementation with Python bindings](http://opentimeline.io
 # OTIO General Guidelines
 
 OTIO's implementation is in two layers:
-1. The serialization method for storing structured data along with a schema name and version for interpreting the data
-2. A set of schema which define types of objects and the fields they provide
+1. The serialization scheme for storing structured data along with a schema name and version for interpreting the data
+2. A set of schema which define types of objects and their serialized data fields
 
-When interacting with OTIO, integrators will be dealing almost entirely deserialized schema objects. The implementation will handle mechanics of translating between in-memory objects and their serialized form.
+When interacting with OTIO, integrators will be dealing almost entirely deserialized schema objects. The implementation will handle mechanics of translating between in-memory objects and their serialized form. The OTIO implementation also provides a rich set of functionality for querying and modifying timeline data.
 
 ## The `metadata` dictionary
 
-In addition to the "first-class" fields offered by otio schema objects, every object in OTIO has a dictionary field called `metadata` that allows applications and users to attach any arbitrary metadata they like. This is a unique feature of OTIO and provides some powerful uses in a production pipeline. Studios attach identifiers for internal production tracking systems, adapters store format-specific contextual metadata about the file they derived the OTIO from, and some users even attach metadata like source script page number or notes from a review system. The `metadata` dictionary is also a powerful tool in driving the evolution of first-class schema in OTIO.
+In addition to the "first-class" fields offered by OTIO schema objects, every object in OTIO has a field called `metadata` that allows applications and users to attach any arbitrary metadata they like as a nested dictionary structure. This is a unique feature of OTIO and provides some powerful uses in a production pipeline. Studios attach identifiers for internal production tracking systems, adapters store format-specific contextual metadata about the file they derived the OTIO from, and some users even attach metadata like source script page number or notes from a review system. The `metadata` dictionary is also a powerful tool in driving the evolution of first-class schema in OTIO.
 
 OTIO allows for any arbitrarily deep collection of other dictionaries, lists, scalars, and even SerializableObjects in the `metadata` dictionary - the implementation enforces no structure, but there are some strong conventions implementers should follow.
 
@@ -85,8 +85,7 @@ Note that information for studio production tracking, CDL values, and a comment 
 
 ### Preserve Metadata to the best of your abilities
 
-In reading and writing OTIO, make a best effort to preserve the data in `metadata` dictionaries. If possible, only mutate the data under the namespaces your application controls. This ensures that metadata populated upstream of your application will flow downstream without loss. In the previous example, the identifiers under the `myAnimStudio` namespace provide critical value to the pipeline and avoid using brittle file-path based matching. Likewise, critical creative decisions are stored in the `cdl` namespace, preserving them helps us ensure we maintain the artistic vision of the piece.
-
+In reading and writing OTIO, make a best effort to preserve the data in `metadata` dictionaries. If possible, only mutate the data under the namespaces your application controls. This ensures your application will be a "good citizen" and metadata populated upstream of your application will flow downstream through the pipeline without loss. In the previous example, the identifiers under the `myAnimStudio` namespace provide critical value to the pipeline. Likewise, creative decisions are stored in the `cdl` namespace, preserving them helps us ensure we maintain the artistic vision.
 
 ## `.otio` Files
 
@@ -96,7 +95,7 @@ While there are no current plans to create alternate serialization formats, the 
 
 ### Root Objects in OTIO files
 
-Any object available in the OTIO schema can be serialized and de-serialized as the root object in a `.otio` file. This means implementers should check what kind of schema object results from a deserialization process and handle it appropriately. This also means there is a great degree of freedom in what kind of data can be communicated with OTIO. Whole timelines, bins, and individual clips are among the possible objects that can be imported and exported via OTIO.
+Any object available in the OTIO schema can be serialized and de-serialized as the root object in a `.otio` file. This means implementers should check what kind of schema object results from an OTIO file and handle it appropriately. This also means there is a great degree of freedom in what kind of data can be communicated with OTIO: whole timelines, bins, and individual clips are among the possible objects that can be root objects in OTIO files.
 
 While any OTIO schema object can be serialized at the top-level, **most OTIO files will have either a [`Timeline`](https://sandflow.github.io/otio-core-specification/#object-model-Timeline) or [`SerializableCollection`](https://sandflow.github.io/otio-core-specification/#object-model-SerializableCollection) as the root object.**
 
@@ -106,7 +105,7 @@ OTIO has no schema for a project, this would typically be represented as a `Seri
 
 ## OTIO is an Evolving format
 
-OTIO offers [a lot of the essentials](https://opentimelineio.readthedocs.io/en/latest/tutorials/feature-matrix.html) for the most common types of cut information used in pipelines, but the team is also actively expanding the schema to enable more and more use cases. Schema development is driven by real-world use in production for a period of time when possible.
+OTIO offers [a lot of the essentials](https://opentimelineio.readthedocs.io/en/latest/tutorials/feature-matrix.html) for the most common types of cut information used in pipelines, but the team is also actively expanding the schema to enable more and more use cases. When possible, schema development is driven by real-world use in production.
 
 The file format and implementation provide a number of useful tools to help implementors easily progress with OTIO's evolution.
 
@@ -114,37 +113,37 @@ The file format and implementation provide a number of useful tools to help impl
 
 Each object type has an independent schema version that is stored as an integer that increments each time there is a _breaking_ change. This means non-breaking changes, like addition of fields, won't interfere with loading in older implementations, they just may not be available.
 
-When the library encounters a serialized object with an older schema, it automatically migrates that object to the newest available schema, even "up-converting" data if needed. This means application implementors do not need to worry about having multiple versions of schema in-memory for a given type of object.
+When the library encounters a serialized object with an older schema, it automatically migrates that object to the newest available schema, even "up-converting" data if needed. This means application implementors only need to concern themselves with handling the latest schema version when working with OTIO objects.
 
 ### `metadata` dictionaries are a good place to store information that is not yet part of the "first-class" schema
 
-By making data available early in a `metadata` dictionary, it allows pipelines to start making use of it and aid in the design of an "first-class" schema to be added to OTIO. Most new schema in OTIO starts as some extra information in a metadata dictionary, once it has been proven useful and the form has been refined, an update to OTIO will then promote that to new "first-class" schema.
+Wherever possible, implementors should try to use the first-class fields available in in OTIO. However, when the schema does not yet represent valuable data, making it available early in a `metadata` dictionary allows pipelines to start using it and aids in the design of an "first-class" schema to be added to OTIO. Most new schema in OTIO starts as some extra information in a metadata dictionary, once it has been proven useful and the form has been refined, an update to OTIO will then promote that to new "first-class" schema.
 
 ### Keep up-to-date with the OTIO implementation
 
-Upgrading the OTIO release used in your software ensures you have maximum read compatibility with other applications, moving forward with the format helps users from having to make special concessions for you. There are currently no mechanisms provided for downgrading the schema versions used within an OTIO file, so keeping up-to-date ensures you stay relevant.
+Upgrading the OTIO release used in your software ensures you have maximum read compatibility with other applications. There are currently no mechanisms provided for downgrading the schema versions used within an OTIO file, so moving forward with the format helps users from having to make special concessions for your application.
 
 # OpenTimelineIO Schema Objects
 
-[OpenTimelineIO's Schema](https://sandflow.github.io/otio-core-specification/#object-model) provides familiar objects meant to directly correlate to the units editors interact with in an NLE while providing advanced compositions. Below are some of the most common schema objects and some guidance on using them.
+[OpenTimelineIO's schema](https://sandflow.github.io/otio-core-specification/#object-model) provides familiar objects meant to directly correlate to the units editors interact with in an NLE while providing advanced compositions. Below are some of the most common schema objects and some guidance on using them.
 
 ## Timeline
 
 [`Timeline`](https://sandflow.github.io/otio-core-specification/#object-model-Timeline) objects represent one edit, sequence, or presentation. Timelines are named - as you might see a sequence named in an editor's project.
 
+Using an appropriate namespace key, the Timeline `metadata` attribute is a great place to store timeline/sequence settings such as edit rate, video resolution, and audio sample rate. In the future many of these concepts will be given first-class attributes.
+
 ### Use `global_start_time` for start timecode of a sequence
 
-The `Timeline` object 
-
-Using an appropriate namespace key, the Timeline `metadata` attribute is a great place to store timeline/sequence settings such as edit rate, video resolution, and audio sample rate. In the future many of these concepts will be given first-class attributes.
+The `global_start_time` field on a `Timeline` object communicates the offset value for the start of the timeline. This is how you might set a start timecode of `01:00:00:00`.
 
 ## SerializableCollection
 
-[`SerializableCollection`](https://sandflow.github.io/otio-core-specification/#object-model-SerializableCollection) objects store an ordered collection of other OTIO schema objects. They are commonly used to represent bins or folders in a project and can be nested to create deeper project structure. The `name` property would be the name you see for the folder or bin within a project and the `children` property is a collection of the items within the collection.
+[`SerializableCollection`](https://sandflow.github.io/otio-core-specification/#object-model-SerializableCollection) objects store an ordered collection of other OTIO schema objects. They are commonly used to represent bins or folders in a project and can be nested to create deeper project structure. The `name` property corresponds to the name you see for the folder or bin within a project.
 
 ## Composition Objects
 
-When creating an editorial composition, there are two important relationships items have to one another, sequential (clip B _comes after_ clip A), and simultaneously (clip B _is composited over_ clip A). In OTIO, a [`Track`](https://sandflow.github.io/otio-core-specification/#object-model-Track) is used to compose items in sequential order and a [`Stack`](https://sandflow.github.io/otio-core-specification/#object-model-Stack) is used to compose items that are simultaneous. A `Timeline` object's `tracks` attribute references a `Stack` containing the timeline's audio, video, and other `Tracks`.
+When creating an editorial composition, there are two important relationships items have to one another, sequential presentation (clip B _comes after_ clip A), and simultaneous presentation (clip B _is composited over_ clip A). In OTIO, a [`Track`](https://sandflow.github.io/otio-core-specification/#object-model-Track) is used to compose items in sequential order and a [`Stack`](https://sandflow.github.io/otio-core-specification/#object-model-Stack) is used to compose items that are simultaneous. A `Timeline` object's `tracks` attribute references a `Stack` containing the timeline's audio, video, and other `Tracks`.
 
 This `Stack` of `Track` items is directly analogous to the timeline interface where editors compose their clips in NLE software.
 
@@ -156,13 +155,13 @@ In general, it is assumed that visual media uses alpha compositing, overlaying i
 
 ### Track
 
-The `children` of the `Track` is a list of items in the order they should be played. A track is, in a way, like a playlist. As opposed to formats like EDL, items do not specify a range in the output they occupy, they are simply one after another.
+In addition to providing items in sequential order, a track has a `kind`. The track kind defines what type of output media the track composes. Track kind is deliberately a string. The values `Audio` and `Video` are provided via constants for the track kinds often used. Values outside the provided constants can be used, but it is expected that most application implementers will ignore tracks of a kind they don't understand and there may be certain utility methods that don't handle tracks of unknown kind.
 
 ## Items
 
 The items in a timeline are either [`Clip`](https://sandflow.github.io/otio-core-specification/#object-model-Clip) or [`Gap`](https://sandflow.github.io/otio-core-specification/#object-model-Gap) schema objects. `Clip` objects specify media to use in the composition, whereas `Gap` objects can be used to offset `Clip` objects temporally.
 
-These Items are single-use, meaning any given Item instance can be used in a composition once. The APIs provide ways of copying Items to create any number of identical instances for use.
+These Items are single-use, meaning any given Item instance can be used in a composition once. The APIs provide ways of copying Items to create any number of identical instances for use multiple times in a composition. One way to think of items is as if each one were a strip of film being taped end-to-end in a track. A `Gap` is like inserting clear leader of some length, and a `Clip` is like using film from the camera - if you need to use the same strip of film twice, you have to make a copy of it.
 
 ### Clip
 
