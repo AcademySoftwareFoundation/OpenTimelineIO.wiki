@@ -23,9 +23,9 @@ This document aims to cover common elements used in the OTIO schema and some typ
 
 Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files, but to illustrated the core concepts, we'll include some JSON serialization as examples.
 
-# How Can My Application Benefit from OpenTimelineIO Integration?
+# How Should My Application Use OpenTimelineIO?
 
-As an application developer, you know your application best and only you will be able to identify the exact ways OpenTimelineIO will make your application more valuable in user workflows. This guide can, however, help with some ways to think about what OTIO is and some of the unique benefits it provides.
+As a developer, you know your application best and only you will be able to identify the exact ways OpenTimelineIO will make your application more valuable in user workflows. This guide can, however, can help with some ways to think about what OTIO is and some of the unique benefits it provides.
 
 ## What Is Your Application's Role in the Workflow?
 
@@ -229,8 +229,6 @@ When a specific file path/url is available for an asset, use one of the followin
 When there isn't a specific file path, use [MissingReference](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media should be included in the reference's `metadata` dictionary.
 
 If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used.
-
-# How should your application use OpenTimelineIO?
 
 # Guidelines For Implementers
 
