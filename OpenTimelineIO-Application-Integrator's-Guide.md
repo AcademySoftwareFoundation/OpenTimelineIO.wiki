@@ -179,19 +179,19 @@ The `global_start_time` field on a `Timeline` object communicates the offset val
 
 [`SerializableCollection`](https://sandflow.github.io/otio-core-specification/#object-model-SerializableCollection) objects store an ordered collection of other OTIO schema objects. They are commonly used to represent bins or folders in a project and can be nested to create deeper project structure. The `name` property corresponds to the name you see for the folder or bin within a project.
 
-## Composition Objects
+## Choosing Composition Objects
 
 When creating an editorial composition, there are two important relationships items have to one another, sequential presentation (clip B _comes after_ clip A), and simultaneous presentation (clip B _is composited over_ clip A). In OTIO, a [`Track`](https://sandflow.github.io/otio-core-specification/#object-model-Track) is used to compose items in sequential order and a [`Stack`](https://sandflow.github.io/otio-core-specification/#object-model-Stack) is used to compose items that are simultaneous. A `Timeline` object's `tracks` attribute references a `Stack` containing the timeline's audio, video, and other `Tracks`.
 
 This `Stack` of `Track` items is directly analogous to the timeline interface where editors compose their clips in NLE software.
 
-### Stack
+## Stack
 
 Commonly the only `Stack` used in an OTIO document is the `tracks` stack on the timeline. The `children` of the `Stack` is an ordered list of all the items (typically `Tracks`) that are coincident in "compositing" order.
 
 In general, it is assumed that visual media uses alpha compositing, overlaying items one over the other. Audio media is assumed to use additive compositing, mixing all the tracks together so you hear them all. If another compositing method is used, somewhere under your application's namespace key the `metadata` on the `Stack` is a great place to store that information. 
 
-### Track
+## Track
 
 In addition to providing items in sequential order, a track has a `kind`. The track kind defines what type of output media the track composes. Track kind is deliberately a string. The values `Audio` and `Video` are provided via constants for the track kinds often used. Values outside the provided constants can be used, but it is expected that most application implementers will ignore tracks of a kind they don't understand and there may be certain utility methods that don't handle tracks of unknown kind.
 
@@ -201,15 +201,34 @@ The items in a timeline are either [`Clip`](https://sandflow.github.io/otio-core
 
 These Items are single-use, meaning any given Item instance can be used in a composition once. The APIs provide ways of copying Items to create any number of identical instances for use multiple times in a composition. One way to think of items is as if each one were a strip of film being taped end-to-end in a track. A `Gap` is like inserting clear leader of some length, and a `Clip` is like using film from the camera - if you need to use the same strip of film twice, you have to make a copy of it.
 
-### Clip
+## Clip
 
 A [`Clip`](https://sandflow.github.io/otio-core-specification/#object-model-Clip) represents an instance of using some subsegment of media in the timeline. This is directly analogous to clips you see in a standard NLE.
 
-The source in and out points on a `Clip` are set using `source_range`. The `source_range` is specified as the time in the source media to select. 
+The source in and out points on a `Clip` are set using `source_range`. The `source_range` is specified as the time range within the the source media's `available_range` to select.
 
-### Gap
+The `media_reference` on a clip specifies how to locate media assets composed in the timeline.
+
+## Gap
 [`Gap`](https://sandflow.github.io/otio-core-specification/#object-model-Gap)
-`Gap` represents an absence of media - in other words, a `Gap` does not contribute to the composition media, it only serves to offset other items in time.
+`Gap` represents an absence of media - in other words, a `Gap` does not contribute to the composition media, it only serves to offset other items in time - it can be thought of as clear filler.
+
+## MediaReference
+
+OTIO doesn't embed media assets, instead it provides a way for applications to locate the appropriate media. Subclasses of [MediaReference](https://sandflow.github.io/otio-core-specification/#object-model-MediaReference) provide various methods for identifying the media composed within the timeline.
+
+Use the media's global start time when setting `available_range`. When the `start_time` of the available range is the start timecode or first frame number of the media, applications are able to locate the correct media within a clip through a range of situations - especially when switching between representations that are trimmed with different handles.
+
+### When Creating OTIO, Choose an Appropriate `MediaReference` Type
+
+When a specific file path/url is available for an asset, use one of the following reference types:
+
+* [ExternalReference](https://sandflow.github.io/otio-core-specification/#object-model-ExternalReference) - Identifies an asset by URL (local files use `file://` urls)
+* [ImageSequenceReference](https://sandflow.github.io/otio-core-specification/#object-model-ImageSequenceReference) - Identifies an asset as a set of sequentially numbered images
+
+When there isn't a specific file path, use [MissingReference](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media should be included in the reference's `metadata` dictionary.
+
+If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used.
 
 # How should your application use OpenTimelineIO?
 
