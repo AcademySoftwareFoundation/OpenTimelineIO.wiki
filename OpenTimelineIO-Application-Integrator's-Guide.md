@@ -4,15 +4,53 @@
 
 OpenTimelineIO (OTIO for short) is an interchange format and API for editorial cut information that strives to be a superset of data models like EDL, ALE, AAF, and FCP 7 XML while providing a data and mental model that is accessible for people familiar with NLE (Non-Linear Editing) software.
 
-Integrating OpenTimelineIO with your applications allows for richer, clearer, and more accessible communication about creative decisions and technical metadata through production, finishing, and delivery. Preserving information like lens metadata, rough color grades, and notes from the director are just a few ways leveraging OpenTimelineIO can have direct impact on the filmmaking process. What metadata does your application generate that could preserve creative vision down the pipeline?
+OpenTimelineIO's key benefits over other formats include:
 
-## Organization
+* Straightforward modeling of common timeline/editorial constructs: Timelines, Tracks, Clips, Effects, Transitions, and bins (as SerializableCollections).
+* The ability to store nested JSON-like metadata on nearly any object in the hierarchy
+* Well supported APIs that allow users to read/create files using python, C++, C, and Java (with more coming!)
+* An [open source community](https://opentimeline.io) constantly improving the format and supporting users
+
+With OpenTimelineIO an application can give users can get the rich data they want in a way they can easily access it using one of the provided language bindings and users can generate rich data for applications to leverage.
+
+Integrating OpenTimelineIO with your applications allows for clearer and more accessible communication about creative decisions and technical metadata through production, finishing, and delivery. Preserving information like lens metadata, rough color grades, and notes from the director are just a few ways OpenTimelineIO can have direct impact on the filmmaking process. What metadata does your application generate that could preserve creative vision down the pipeline?
+
+# Organization
 
 **TODO: give an overview of the sections in this document**
 
 This document aims to cover common elements used in the OTIO schema and some typical patterns for how they're composed - there is more depth to the full schema than is covered in this document. [The OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) covers the schema objects in much deeper detail.
 
 Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files, but to illustrated the core concepts, we'll include some JSON serialization as examples.
+
+# How Can My Application Benefit from OpenTimelineIO Integration?
+
+As an application developer, you know your application best and only you will be able to identify the exact ways OpenTimelineIO will make your application more valuable in user workflows. This guide can, however, help with some ways to think about what OTIO is and some of the unique benefits it provides.
+
+## What Is Your Application's Role in the Workflow?
+
+The benefits of OTIO come from the fidelity of editorial data and metadata it communicates and ease of access to that data. What key information or creative decisions are captured or made within the application (e.x. edit points, color, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
+
+Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO. In what ways are `.edl` files overly simplistic for user workflows? Is there some metadata that isn't making it in our out of the application because FCP `.xml` don't carry it? Are users having troubles deciphering data in `.aaf` files? Are `.ale` metadata fields feeling overloaded or under-expressive? Are there custom XML, CSV, or JSON files that the application is reading/writing? Using OTIO in place of these formats can help users access data quicker and with fewer errors by allowing them to avoid writing custom parsing code.
+
+## Thinking Beyond EDL
+
+Adopting OTIO as a replacement for EDLs or ALEs is a clear win but integrators should also challenge themselves to think outside just the common use cases. Because OTIO has an extensible schema and hosts rich metadata, its timelines and other editorial objects can be used to carry data not commonly house in other editorial formats.
+
+Some more interesting (often experimental) examples of data that's been hosted in OTIO include:
+* [Timed Text](https://github.com/PixarAnimationStudios/OpenTimelineIO/pull/805)
+* [Preservation of lens metadata](https://github.com/reinecke/otio-cookelensmetadata)
+* Metadata from a screenplay (scene, location, characters, etc.)
+* Markup, annotation, and notes
+
+OTIO is really great at expressing how objects exist temporally - so anywhere there is a timing component to the data, it might be a good fit for OTIO.
+
+## Want to Brainstorm?
+
+If you think OTIO might be a good fit or want to talk to bounce ideas off OTIO developers and users, the OTIO community provides a few good avenues:
+
+- The [#OpenTimelineIO channel](https://academysoftwarefdn.slack.com/messages/CMQ9J4BQC) on the [Academy Software Foundation Slack](https://slack.aswf.io/) (registration required) hosts a lot of great conversation
+- The project [GitHub Discussions](https://github.com/PixarAnimationStudios/OpenTimelineIO/discussions) is a good place to ask questions too
 
 # An Interchange Format and API
 
