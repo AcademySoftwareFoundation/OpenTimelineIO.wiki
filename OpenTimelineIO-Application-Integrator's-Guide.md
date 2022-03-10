@@ -231,6 +231,15 @@ When there isn't a specific file path, use [MissingReference](https://sandflow.g
 
 If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used.
 
+## Markers
+
+A [Marker](https://sandflow.github.io/otio-core-specification/#object-model-Marker) can be used to attach additional information to a specific time or time range. Markers can be attached to `Track`, `Stack`, and `Clip` objects. The `color` attribute on `Marker` objects is commonly used to add workflow-specific context about what the marker is communicating.
+
+Some of the ways markers are commonly used include:
+* Noting chapters in a sequence
+* Attaching extra metadata to clip
+* Identifying clips to be used for VFX
+
 # TODO
 - Find all schema object name references and link out to appropriate documentation
 - Create illustrations showing examples of the schema objects, maybe from otioview?
