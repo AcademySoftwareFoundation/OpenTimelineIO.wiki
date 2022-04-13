@@ -1,45 +1,29 @@
-# Introduction
-
-**NOTE: This documentation is work in progress and will be in a high state of flux. Once it has stabilized we'll remove this notice.**
-
-OpenTimelineIO (OTIO for short) is an interchange format and API for editorial cut information that strives to be a superset of data models like EDL, ALE, AAF, and FCP 7 XML while providing a data and mental model that is accessible for people familiar with NLE (Non-Linear Editing) software.
-
-OpenTimelineIO's key benefits over other formats include:
-
-* Straightforward modeling of common timeline/editorial constructs: Timelines, Tracks, Clips, Effects, Transitions, and bins (as SerializableCollections).
-* The ability to store nested JSON-like metadata on nearly any object in the hierarchy
-* Well supported APIs that allow users to read/create files using python, C++, C, Swift, and Java (with more coming!)
-* An [open source community](https://opentimeline.io) constantly improving the format and supporting users
-
-Integrating OpenTimelineIO increases your application's value to users by enabling clearer and more accessible communication about creative decisions and technical metadata through production, finishing, and delivery. Preserving information like lens metadata, rough color grades, and notes from the director are just a few ways OpenTimelineIO can have direct impact on the filmmaking process. What information is in your application that could preserve creative vision down the pipeline?
-
 # Organization
-
-**TODO: give an overview of the sections in this document**
 
 This document aims to cover common elements used in the OTIO schema and some typical patterns for how they're composed - there is more depth to the full schema than is covered in this document. [The OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) covers the schema objects in much deeper detail.
 
-Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files, but to illustrate the core concepts, we may include some JSON serialization as examples.
+Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files, but to illustrate the core concepts we may include some JSON serialization as examples.
 
 # How Should My Application Use OpenTimelineIO?
 
-As a developer, you know your application best and only you will be able to identify the exact ways OpenTimelineIO will make your application more valuable in user workflows. This guide can, however, help with some ways to think about what OTIO is, some of the unique benefits it provides, and how to best take advantage of it
+As a developer, you know your application's unique features best and only you will be able to identify the exact ways OpenTimelineIO will make your application more valuable in user workflows. This guide can, however, help with some ways to think about what OTIO is, some of the unique benefits it provides, and how to best take advantage of it.
 
 ## What Is Your Application's Role in the Workflow?
 
-The benefits of OTIO come from the fidelity of editorial data, metadata it communicates, and ease of access to that data. What key information or creative decisions are captured or made within the application (e.x. edit points, color, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
+The benefits of OTIO come from the fidelity of editorial it communicates, the ability to add extra arbitrary metadata, and ease of access to that data. What key information or creative decisions are captured or made within the application (e.x. edit points, color decisions, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
 
-Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO. In what ways are `.edl` files overly simplistic for user workflows? Is there some metadata that isn't making it in our out of the application because FCP `.xml` doesn't carry it? Are users having trouble deciphering data in `.aaf` files? Are `.ale` metadata fields feeling overloaded or under-expressive? Are there custom XML, CSV, or JSON files that the application is reading/writing? Using OTIO in place of these formats can help users access data quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
+Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO. In what ways are `.edl` files overly simplistic for user workflows? Is there some metadata that isn't making it in our out of the application because FCP `.xml` doesn't carry it? Are users having trouble deciphering data in `.aaf` files? Are `.ale` metadata fields feeling overloaded or under-expressive? Are there custom XML, CSV, or JSON files that the application is reading/writing? Using OTIO in place of these formats can help users integrate you application quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
 
 ## Thinking Beyond EDL
 
-Adopting OTIO as a replacement for EDLs or ALEs is a clear win, but integrators should also challenge themselves to think outside just the common use cases. Because OTIO has an extensible schema and hosts rich metadata, its timelines and other editorial objects can be used to carry data not commonly house in other editorial formats.
+Adopting OTIO as a replacement for EDLs or ALEs is a clear win, but integrators should also challenge themselves to think outside just the common use cases. Because OTIO has an extensible schema and hosts rich metadata, its timelines and other editorial objects can be used to carry data not commonly housed in other editorial formats.
 
 Some more interesting (often experimental) examples of data that's been hosted in OTIO include:
+
+* Markup, annotation, and notes attached to the correct time in the cut so an editor can view them in-context with their NLE
 * [Timed Text](https://github.com/PixarAnimationStudios/OpenTimelineIO/pull/805)
 * [Preservation of lens metadata](https://github.com/reinecke/otio-cookelensmetadata)
 * Metadata from a screenplay (scene, location, characters, etc.)
-* Markup, annotation, and notes
 
 OTIO is really great at expressing how objects exist temporally - so anywhere there is a timing component to the data, it might be a good fit for OTIO.
 
@@ -69,7 +53,7 @@ OTIO's implementation is in two layers:
 1. The serialization scheme for storing structured data along with a schema name and version for interpreting the data
 2. A set of schema which define types of objects and their serialized data fields
 
-When interacting with OTIO, integrators will be dealing almost entirely deserialized schema objects. The implementation will handle mechanics of translating between in-memory objects and their serialized form. The OTIO implementation also provides a rich set of functionality for querying and modifying timeline data.
+When interacting with OTIO, integrators will be dealing almost entirely with deserialized schema objects. The implementation will handle mechanics of translating between in-memory objects and their serialized form. The OTIO implementation also provides a rich set of functionality for querying and modifying timeline data.
 
 ## The `metadata` dictionary
 
@@ -156,7 +140,7 @@ When OTIO encounters a serialized object with an older schema, it automatically 
 
 ### `metadata` dictionaries are a good place to store information that is not yet part of the "first-class" schema
 
-Wherever possible, implementors should try to use the first-class fields available in in OTIO. However, when the schema does not yet represent valuable data, making it available early in a `metadata` dictionary allows pipelines to start using it and aids in the design of a "first-class" schema to be added to OTIO. Most new schema in OTIO starts as extra information in a metadata dictionary, once it has been proven useful and the data modeling has been refined, an update to OTIO will then allow expressing that to new "first-class" schema.
+Wherever possible, implementors should try to use the first-class fields available in in OTIO. However, when the schema does not yet represent valuable data, making it available early in a `metadata` dictionary allows pipelines to start using it and aids in the design of a "first-class" schema to be added to OTIO. Most new schema in OTIO starts as extra information in a metadata dictionary, once it has been proven useful and the data modeling has been refined, an update to OTIO will then allow expressing that in new "first-class" schema.
 
 ### Keep up-to-date with the OTIO implementation
 
@@ -188,31 +172,33 @@ This `Stack` of `Track` items is directly analogous to the timeline interface wh
 
 ## Stack
 
-Commonly the only `Stack` used in an OTIO document is the `tracks` stack on the timeline. The `children` of the `Stack` is an ordered list of all the items (typically `Tracks`) that are coincident in "compositing" order.
+Commonly the only `Stack` used in an OTIO document is the `tracks` stack on the timeline. The `children` of the `Stack` is an ordered list of all the items (typically `Tracks`) that are coincident in "compositing" order - the first item in the collection is the "bottom" and the last item is the "top".
 
 In general, it is assumed that a stack of visual media uses alpha compositing, overlaying items one over the other. Audio media is assumed to use additive compositing, mixing all the tracks together so you hear them all. If another compositing method is used, somewhere under your application's namespace key in the `metadata` on the `Stack` is a great place to store that information.
 
 ## Track
 
-In addition to providing items presented in sequential order, a track has a `kind`. The track kind defines what type of output media the track composes. Track kind is deliberately a string. The values `Audio` and `Video` are provided via constants for the track kinds often used. Values outside the provided constants can be used, but it is expected that most application implementers will ignore tracks of a kind they don't understand and there may be certain utility methods that don't handle tracks of unknown kind.
+In addition to providing items presented in sequential order, a track has a `kind`. The track kind defines what type of output media the track composes. Track kind is deliberately a string as opposed to an enum only allowing a constrained set of media types. The values `Audio` and `Video` are provided via constants for the track kinds often used. Values outside the provided constants can be used, but it is expected that most application implementers will ignore tracks of a kind they don't understand and there may be certain utility methods that don't handle tracks of unknown kind.
+
+As use cases grow for track kinds other than `Audio` and `Video` and the community reaches consensus, those new track kinds will be provided as additional constants.
 
 ## Items
 
 The items in a timeline are either [`Clip`](https://sandflow.github.io/otio-core-specification/#object-model-Clip) or [`Gap`](https://sandflow.github.io/otio-core-specification/#object-model-Gap) schema objects. `Clip` objects specify media to use in the composition, whereas `Gap` objects can be used to offset items in the track temporally.
 
-These Items are single-use, meaning any given Item instance can be used in a composition once. The APIs provide ways of copying Items to create any number of identical instances for use multiple times in a composition. One way to think of items is as if each one were a strip of film being taped end-to-end in a track. A `Gap` is like inserting clear leader of some length, and a `Clip` is like using film from the camera - if you need to use the same strip of film twice, you have to make another copy of it.
+These Items are single-use, meaning any given `Item` instance can be used in a composition once, this allows different item instances to have their own sets of markers, metadata, and effects as relevant to that specific use of the media in the composition. The APIs provide ways of copying items to create any number of identical instances for use multiple times in a composition. One way to think of items is as if each one were a strip of film being spliced end-to-end in a track. A `Gap` is like inserting clear leader of some length, and a `Clip` is like using film from the camera - if you need to use the same strip of film twice, you have to make another copy of it. 
 
 ## Clip
 
 A [`Clip`](https://sandflow.github.io/otio-core-specification/#object-model-Clip) represents an instance of using some subsegment of media in the timeline. This is directly analogous to clips you see in a standard NLE.
 
-The source in and out points on a `Clip` are set using `source_range` - this also determines the length of the `Clip`. The `source_range` is specified as the time range to select within the the source media's `available_range`.
+The source in and out points on a `Clip` are set using `source_range` - this also determines the duration of the `Clip`. The `source_range` is specified as the time range to select within the the source media's `available_range`.
 
 The `media_reference` on a clip specifies how to locate media assets composed in the timeline.
 
 ## Gap
-[`Gap`](https://sandflow.github.io/otio-core-specification/#object-model-Gap)
-`Gap` represents an absence of media - in other words, a `Gap` does not contribute to the composition media, it only serves to offset other items in time - it can be thought of as transparent or silent filler.
+
+[`Gap`](https://sandflow.github.io/otio-core-specification/#object-model-Gap) represents an absence of media - in other words, a `Gap` does not contribute to the composition media, it only serves to offset other items in time. A Gap can be thought of as transparent or silent filler.
 
 ## MediaReference
 
@@ -229,18 +215,51 @@ When a specific file path/url is available for an asset, use one of the followin
 
 When there isn't a specific file path, use [MissingReference](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media (e.x. reel name, tracking IDs, etc.) should be included in the reference's `metadata` dictionary.
 
-If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used.
+If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used. The `parameters` dictionary should be used to describe the generator configuration (e.x. what color is the solid color? What frequency of tone should be generated? Sine or square wave?).
 
 ## Markers
 
-A [Marker](https://sandflow.github.io/otio-core-specification/#object-model-Marker) can be used to attach additional information to a specific time or time range. Markers can be attached to `Track`, `Stack`, and `Clip` objects. The `color` attribute on `Marker` objects is commonly used to add workflow-specific context about what the marker is communicating.
+A [Marker](https://sandflow.github.io/otio-core-specification/#object-model-Marker) can be used to attach additional information to a specific time or time range. Markers can be added to the `markers` lists on `Track`, `Stack`, `Gap`, and `Clip` objects.
+
+The `marked_range` attribute specifies the time range marked in item's local time coordinates. For example, if the marked range is `TimeRange(start_time=RationalTime(0, 24), duration=RationalTime(0, 24))`, then the marker occurs at the beginning of the clip in the timeline, not the beginning of the source media.
+
+The `color` attribute on `Marker` objects describes the color the marker is presented as in the user interface and is commonly used to add workflow-specific context about what the marker is communicating (e.x. RED for chapter markers, BLUE for VFX shot names, etc.). As workflows become more OTIO-aware, this overloaded use case for marker color should be phased out in favor of explicitly describing their purpose in an appropriate `metadata` field.
 
 Some of the ways markers are commonly used include:
 * Noting chapters in a sequence
 * Attaching extra metadata to clip
 * Identifying clips to be used for VFX
 
+## Effects
+
+[Effects](https://sandflow.github.io/otio-core-specification/#object-model-Effect) model transformations applied to the media as used in the composition. In common terms, effects are sometimes called "filters".
+
+Effects can be added to the `effects` lists on `Track`, `Stack`, `Gap`, and `Clip` objects, though they are most commonly applied to `Clip` objects. The effects list allows stacking of multiple effects on a clip where the media is transformed in order of the effects list. For instance, a video clip could have a 100% desaturation applied as the first effect in the list and a tint with a brown hue as the second effect to add color back and achieve a "sepia" effect.
+
+The `effect_name` property should be set to a key that identifies the specific effect used, and configuration of that usage of the effect can be stored in the metadata dictionary.
+
+In the future, some standardized effects may be defined as new schema in OTIO with specific configuration properties exposed, however at the moment everything aside from timing effects use the base `Effect` schema.
+
+### Timing Effects
+
+_Note: A newer approach to time transformations is in active development. For more details, please contact the otio developers._
+
+Timing effects are special effects that inform how time in the clip's time coordinate space (0 to the duration of the clip), maps to time in the media's time coordinate space (the available range of the clip).
+
+The [LinearTimeWarp](https://sandflow.github.io/otio-core-specification/#object-model-LinearTimeWarp) describes a linear mapping of presentation time to source media time. For instance, if the `time_scalar` property is set to `2.0`, then the clip footage plays back at double the rate.
+
+A clip's `source_range` `start_time` specifies the start point in the source media to use, the `duration` is the duration in the presentation. To determine the duration of source media used by the clip, you multiply the clip's duration by the `time_scalar`.
+
+There is also a [FreezeFrame](https://sandflow.github.io/otio-core-specification/#object-model-FreezeFrame) time effect which always has a `time_scalar` of `0` - this results in the first frame of a clip being held for the duration of the clip.
+
+## Transitions
+
+A [Transition](https://sandflow.github.io/otio-core-specification/#object-model-Transition) is placed in a track between two other items to indicate that their content will be blended for some amount of time during the presentation. A transition signals an "overlap" between the item that precede it and the item that follows it. The `in_offset` specifies where relative to the end of the preceding item in the track the transition starts, and `out_offset` specifies where relative to the start of the following item the transition ends.
+
+The `transition_type` property should be set to a key that identifies the specific transition effect used (like horizontal wipe or cross-fade), and configuration of that usage of the effect can be stored in the `parameters` dictionary property.
+
 # TODO
 - Find all schema object name references and link out to appropriate documentation
-- Create illustrations showing examples of the schema objects, maybe from otioview?
+- Create illustrations showing examples of some concepts, maybe from otioview, sag adapter?
 - Continue reorganization pass through specific schema objects section
+- Full proofread and clarity pass
