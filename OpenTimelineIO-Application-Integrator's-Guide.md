@@ -1,8 +1,18 @@
 # Organization
 
-This document aims to cover common elements used in the OTIO schema and some typical patterns for how they're composed - there is more depth to the full schema than is covered in this document. [The OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) covers the schema objects in much deeper detail.
+This document is meant to give application integrators context on typical use patterns and best practices when interacting with the data and mental model of OpenTimelineIO.
 
-Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files, but to illustrate the core concepts we may include some JSON serialization as examples.
+In **How Should My Application Use OpenTimelineIO?** we discuss some considerations about what kinds of data your application might want to use OTIO as an interchange format for and how thing about their role within user workflows.
+
+**An Interchange Format and API** discusses the OpenTimelineIO draft specification as well as available implementations for reading and writing OTIO files.
+
+**OTIO General Guidelines** discusses the concept of "schema" in OTIO, best practices around leveraging metadata, some different forms of OTIO files that can be exchanged, and how to best engage with OTIO's evolution and enhancement.
+
+Finally, **OpenTimelineIO Schema Objects** discusses specific types of OTIO schema objects and their typical usage.
+
+This document focuses on common elements used in the OTIO schema and some typical patterns for how they're composed - there is more depth to the full schema than is covered in this document. [The OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) covers the schema objects in much deeper detail.
+
+Applications integrating OTIO should rely on one of the implementations provided by the project to read and write `.otio` files and manipulate the data model, but to illustrate the core concepts we may include some JSON serialization as examples.
 
 # How Should My Application Use OpenTimelineIO?
 
