@@ -2,13 +2,13 @@
 
 This document is meant to give application integrators context on typical use patterns and best practices when interacting with the data and mental model of OpenTimelineIO.
 
-In **How Should My Application Use OpenTimelineIO?** we discuss some considerations about what kinds of data your application might want to use OTIO as an interchange format for and how thing about their role within user workflows.
+In [**How Should My Application Use OpenTimelineIO?**](#how-should-my-application-use-opentimelineio) we discuss some considerations about what kinds of data your application might want to use OTIO as an interchange format for and how thing about their role within user workflows.
 
-**An Interchange Format and API** discusses the OpenTimelineIO draft specification as well as available implementations for reading and writing OTIO files.
+[**An Interchange Format and API**](#an-interchange-format-and-api) discusses the OpenTimelineIO draft specification as well as available implementations for reading and writing OTIO files.
 
-**OTIO General Guidelines** discusses the concept of "schema" in OTIO, best practices around leveraging metadata, some different forms of OTIO files that can be exchanged, and how to best engage with OTIO's evolution and enhancement.
+[**OTIO General Guidelines**](#otio-general-guidelines) discusses the concept of "schema" in OTIO, best practices around leveraging metadata, some different forms of OTIO files that can be exchanged, and how to best engage with OTIO's evolution and enhancement.
 
-Finally, **OpenTimelineIO Schema Objects** discusses specific types of OTIO schema objects and their typical usage.
+Finally, [**OpenTimelineIO Schema Objects**](#opentimelineio-schema-objects) discusses specific types of OTIO schema objects and their typical usage.
 
 This document focuses on common elements used in the OTIO schema and some typical patterns for how they're composed - there is more depth to the full schema than is covered in this document. [The OpenTimelineIO Data Model Specification](https://sandflow.github.io/otio-core-specification/) covers the schema objects in much deeper detail.
 
@@ -220,16 +220,16 @@ Use the media's global start time when setting `available_range`. When the `star
 
 When a specific file path/url is available for an asset, use one of the following reference types:
 
-* [ExternalReference](https://sandflow.github.io/otio-core-specification/#object-model-ExternalReference) - Identifies an asset by URL (local files use `file://` urls)
-* [ImageSequenceReference](https://sandflow.github.io/otio-core-specification/#object-model-ImageSequenceReference) - Identifies an asset as a set of sequentially numbered images
+* [`ExternalReference`](https://sandflow.github.io/otio-core-specification/#object-model-ExternalReference) - Identifies an asset by URL (local files use `file://` urls)
+* [`ImageSequenceReference`](https://sandflow.github.io/otio-core-specification/#object-model-ImageSequenceReference) - Identifies an asset as a set of sequentially numbered images
 
-When there isn't a specific file path, use [MissingReference](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media (e.x. reel name, tracking IDs, etc.) should be included in the reference's `metadata` dictionary.
+When there isn't a specific file path, use [`MissingReference`](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media (e.x. reel name, tracking IDs, etc.) should be included in the reference's `metadata` dictionary.
 
-If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [GeneratorReference](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used. The `parameters` dictionary should be used to describe the generator configuration (e.x. what color is the solid color? What frequency of tone should be generated? Sine or square wave?).
+If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [`GeneratorReference`](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used. The `parameters` dictionary should be used to describe the generator configuration (e.x. what color is the solid color? What frequency of tone should be generated? Sine or square wave?).
 
 ## Markers
 
-A [Marker](https://sandflow.github.io/otio-core-specification/#object-model-Marker) can be used to attach additional information to a specific time or time range. Markers can be added to the `markers` lists on `Track`, `Stack`, `Gap`, and `Clip` objects.
+A [`Marker`](https://sandflow.github.io/otio-core-specification/#object-model-Marker) can be used to attach additional information to a specific time or time range. Markers can be added to the `markers` lists on `Track`, `Stack`, `Gap`, and `Clip` objects.
 
 The `marked_range` attribute specifies the time range marked in item's local time coordinates. For example, if the marked range is `TimeRange(start_time=RationalTime(0, 24), duration=RationalTime(0, 24))`, then the marker occurs at the beginning of the clip in the timeline, not the beginning of the source media.
 
@@ -242,7 +242,7 @@ Some of the ways markers are commonly used include:
 
 ## Effects
 
-[Effects](https://sandflow.github.io/otio-core-specification/#object-model-Effect) model transformations applied to the media as used in the composition. In common terms, effects are sometimes called "filters".
+[`Effects`](https://sandflow.github.io/otio-core-specification/#object-model-Effect) model transformations applied to the media as used in the composition. In common terms, effects are sometimes called "filters".
 
 Effects can be added to the `effects` lists on `Track`, `Stack`, `Gap`, and `Clip` objects, though they are most commonly applied to `Clip` objects. The effects list allows stacking of multiple effects on a clip where the media is transformed in order of the effects list. For instance, a video clip could have a 100% desaturation applied as the first effect in the list and a tint with a brown hue as the second effect to add color back and achieve a "sepia" effect.
 
@@ -256,15 +256,15 @@ _Note: A newer approach to time transformations is in active development. For mo
 
 Timing effects are special effects that inform how time in the clip's time coordinate space (0 to the duration of the clip), maps to time in the media's time coordinate space (the available range of the clip).
 
-The [LinearTimeWarp](https://sandflow.github.io/otio-core-specification/#object-model-LinearTimeWarp) describes a linear mapping of presentation time to source media time. For instance, if the `time_scalar` property is set to `2.0`, then the clip footage plays back at double the rate.
+The [`LinearTimeWarp`](https://sandflow.github.io/otio-core-specification/#object-model-LinearTimeWarp) describes a linear mapping of presentation time to source media time. For instance, if the `time_scalar` property is set to `2.0`, then the clip footage plays back at double the rate.
 
 A clip's `source_range` `start_time` specifies the start point in the source media to use, the `duration` is the duration in the presentation. To determine the duration of source media used by the clip, you multiply the clip's duration by the `time_scalar`.
 
-There is also a [FreezeFrame](https://sandflow.github.io/otio-core-specification/#object-model-FreezeFrame) time effect which always has a `time_scalar` of `0` - this results in the first frame of a clip being held for the duration of the clip.
+There is also a [`FreezeFrame`](https://sandflow.github.io/otio-core-specification/#object-model-FreezeFrame) time effect which always has a `time_scalar` of `0` - this results in the first frame of a clip being held for the duration of the clip.
 
 ## Transitions
 
-A [Transition](https://sandflow.github.io/otio-core-specification/#object-model-Transition) is placed in a track between two other items to indicate that their content will be blended for some amount of time during the presentation. A transition signals an "overlap" between the item that precede it and the item that follows it. The `in_offset` specifies where relative to the end of the preceding item in the track the transition starts, and `out_offset` specifies where relative to the start of the following item the transition ends.
+A [`Transition`](https://sandflow.github.io/otio-core-specification/#object-model-Transition) is placed in a track between two other items to indicate that their content will be blended for some amount of time during the presentation. A transition signals an "overlap" between the item that precede it and the item that follows it. The `in_offset` specifies where relative to the end of the preceding item in the track the transition starts, and `out_offset` specifies where relative to the start of the following item the transition ends.
 
 The `transition_type` property should be set to a key that identifies the specific transition effect used (like horizontal wipe or cross-fade), and configuration of that usage of the effect can be stored in the `parameters` dictionary property.
 
