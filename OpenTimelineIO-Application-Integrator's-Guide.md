@@ -22,7 +22,15 @@ As a developer, you know your application's unique features best and only you wi
 
 The benefits of OTIO come from the fidelity of editorial it communicates, the ability to add extra arbitrary metadata, and ease of access to that data. What key information or creative decisions are captured or made within the application (e.x. edit points, color decisions, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
 
-Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO. In what ways are `.edl` files overly simplistic for user workflows? Is there some metadata that isn't making it in our out of the application because FCP `.xml` doesn't carry it? Are users having trouble deciphering data in `.aaf` files? Are `.ale` metadata fields feeling overloaded or under-expressive? Are there custom XML, CSV, or JSON files that the application is reading/writing? Using OTIO in place of these formats can help users integrate you application quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
+Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO. 
+
+- In what ways are `.edl` files overly simplistic for user workflows? 
+- Is there some metadata that isn't making it in our out of the application because FCP `.xml` doesn't carry it? 
+- Are users having trouble deciphering data in `.aaf` files? 
+- Are `.ale` metadata fields feeling overloaded or under-expressive? 
+- Are there custom XML, CSV, or JSON files that the application is reading/writing? 
+
+Using OTIO in place of these formats can help users integrate you application quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
 
 ## Thinking Beyond EDL
 
