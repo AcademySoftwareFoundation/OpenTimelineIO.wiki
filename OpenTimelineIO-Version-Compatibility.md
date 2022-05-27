@@ -1,0 +1,7 @@
+When working with software that ships with OpenTimelineIO, it can be important to know which particular version of OTIO is used, in case there are incompatibilities or feature skew between those versions.
+
+| Software | Software Version | OpenTimelineIO Version | Notes |
+| -------- | ---------------- | ---------------------- | ----- |
+| Autodesk RV | ? | ? | ? |
+| [ftrack cineSyncPlay](https://www.ftrack.com/en/2022/04/cinesync-5-the-next-generation-of-media-review-is-here.html) | 5 | ? | ? |
+| [Cezanne Studio](https://cezanne.ahead.io/cezanne-studio/) | ? | ? | ? |
