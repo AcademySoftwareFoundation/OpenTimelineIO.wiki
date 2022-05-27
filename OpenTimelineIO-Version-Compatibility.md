@@ -2,7 +2,7 @@ When working with software that ships with OpenTimelineIO, it can be important t
 
 | Software | Software Version | OpenTimelineIO Version | Notes |
 | -------- | ---------------- | ---------------------- | ----- |
-| Autodesk RV | ? | ? | ? |
-| [ftrack cineSyncPlay](https://www.ftrack.com/en/2022/04/cinesync-5-the-next-generation-of-media-review-is-here.html) | 5 | ? | ? |
-| [Cezanne Studio](https://cezanne.ahead.io/cezanne-studio/) | ? | ? | ? |
-| [Matchbox](https://www.thecargocult.nz/products/matchbox) | ? | ? | ? |
+| Autodesk RV | ? | ? | |
+| [ftrack cineSyncPlay](https://www.ftrack.com/en/2022/04/cinesync-5-the-next-generation-of-media-review-is-here.html) | 5 | ? | |
+| [Cezanne Studio](https://cezanne.ahead.io/cezanne-studio/) | ? | ? | |
+| [Matchbox](https://www.thecargocult.nz/products/matchbox) | ? | ? | |
