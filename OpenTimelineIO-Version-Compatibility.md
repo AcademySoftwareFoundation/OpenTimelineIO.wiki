@@ -6,4 +6,4 @@ When working with software that ships with OpenTimelineIO, it can be important t
 | [ftrack cineSyncPlay](https://www.ftrack.com/en/2022/04/cinesync-5-the-next-generation-of-media-review-is-here.html) | 5 | ? | |
 | [Cezanne Studio](https://cezanne.ahead.io/cezanne-studio/) | ? | ? | |
 | [Matchbox](https://www.thecargocult.nz/products/matchbox) | ? | ? | |
-| NukeStudio/Hiero | 13.2v1 | 0.15.0.dev1 @ 36234551 | Essentially 0.14.1 with few additional commits. Currently a beta feature. |
+| [Nuke Studio](https://www.foundry.com/products/nuke-family/nuke-studio)/[Hiero](https://www.foundry.com/products/nuke-family/hiero) | 13.2v1 | 0.15.0.dev1 @ 36234551 | Essentially 0.14.1 with few additional commits. Currently a beta feature. |
