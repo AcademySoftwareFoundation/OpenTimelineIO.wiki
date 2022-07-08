@@ -86,7 +86,7 @@ If you have RV, you can use `otioconvert` to produce an RV session file.
 
 ...
 
-## AAF to OTIO
+## OTIO to AAF
 
 Now lets take our conformed timeline back into Avid Media Composer. We need to get the new video clips, and our updated timeline into Media Composer in two steps.
 
