@@ -1,7 +1,5 @@
 # Working with OpenTimelineIO and AAF
 
-(Note: This wiki page is a work-in-progress which aims to become part of the [main OTIO documentation](https://opentimelineio.readthedocs.io/).)
-
 OTIO aims to be easier to understand and use than AAF, however, when working with the two, some
 knowledge of how AAF works can be very helpful. This guide will attempt to show you how to do
 some common operations, such as converting between OTIO and AAF, relinking media, etc.
