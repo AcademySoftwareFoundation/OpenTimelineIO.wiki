@@ -1,12 +1,11 @@
 # Working with OpenTimelineIO and AAF
 
-OTIO aims to be easier to understand and use than AAF, however, when working with the two, some
-knowledge of how AAF works can be very helpful. This guide will attempt to show you how to do
+When working with OTIO and AAF together there are quite a few details that must align for smooth interoperation. This guide will attempt to show you how to do
 some common operations, such as converting between OTIO and AAF, relinking media, etc.
 
-AAF is well supported by several applications in the video and audio editing industry. Avid Media Composer & Pro Tools, Adobe Premiere, Black Magic Resolve, and several others support AAF. If you are looking for rich interchange, including media transfer between applications that already support AAF, then using AAF for that purpose is a great choice.
+AAF is well supported by several applications in the video and audio editing industry. Avid Media Composer & Pro Tools, Adobe Premiere, Davinci Resolve, and several others support AAF. If you are looking for rich interchange, including media transfer between applications that already support AAF, then using AAF for that purpose is a great choice.
 
-If you are working with a mixture of applications where some support AAF and others do not, or you want to just get essential playlist information from an AAF without getting into the dteails, then OTIO can help you build a pipeline to pass timelines and metadata through your workflow.
+If you are working with a mixture of applications where some support AAF and others do not, or you want to just get essential playlist information from an AAF without getting into the details, then OTIO can help you build a pipeline to pass timelines and metadata through your workflow.
 
 ## AAF to OTIO
 
@@ -66,7 +65,7 @@ make our own script.
 ```
 
 In this example, lets say we have new video clips in a folder, but the names don't match
-exactly, since ours are newer renders. Luckily the prefix of the filenames does match, so we can use that. In a real production example, you might have an asset management system to query, or other modules to help find new versions of your clips, but for this example, lets keep things simple by looking at just local files.
+exactly, since ours are newer renders. Luckily the prefix of the filenames do match, so we can use that. In a real production example, you might have an asset management system to query, or other modules to help find new versions of your clips, but for this example, lets keep things simple by looking at just local files.
 
 [insert steps for fuzzy name matching]
 
@@ -100,9 +99,9 @@ When we first converted an AAF to OTIO, you may have noticed a bunch of AAF-spec
 [insert example AAF metadata here]
 
 The OTIO AAF _writer_ will look for that same metadata as a hint about which MobIDs to link to. It looks for these in particular:
-- `clip.metadata.get('AAF').get('SourceID')`
-- `clip.media_reference.get('AAF').get('MobID')
-- `clip.media_reference.get('AAF').get('SourceID')
+- `clip.metadata.get('AAF',{}).get('SourceID')`
+- `clip.media_reference.get('AAF',{}).get('MobID')
+- `clip.media_reference.get('AAF',{}).get('SourceID')
 
 If none of those are found, then it will look at the `clip.media_reference.target_url` to see if it points to an AAF file, and then extract the MobID from that (assuming it is a single video clip in that AAF).
 
