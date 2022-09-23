@@ -6,7 +6,7 @@
 * [OTIO TSC 2021-12-09](https://f.io/8kkcWnM_) Foundry and OpenAssetIO
 
 ## Yearly Overview Presentations:
-* [OTIO at Open Source Days 2022](https://www.youtube.com/watch?v=6vTmNz8igbE)
-* [OTIO at Open Source Days 2021](https://www.youtube.com/watch?v=nb6MELswKKk)
-* [OTIO at Open Source Days 2020](https://www.youtube.com/watch?v=PeePyVrGY-M)
-* [OTIO at SIGGRAPH 2019](https://www.youtube.com/watch?v=aGfR0pu3k6E)
+* [OTIO at Open Source Days 2022](https://www.youtube.com/watch?v=6vTmNz8igbE) (Overview, 2022 updates, Autodesk, Foundry, ftrack)
+* [OTIO at Open Source Days 2021](https://www.youtube.com/watch?v=nb6MELswKKk) (Overview, 2021 updates, DJV, Foundry, Netflix)
+* [OTIO at Open Source Days 2020](https://www.youtube.com/watch?v=PeePyVrGY-M) (Overview, 2020 updates, Heiro/NS Plugin, Matchbox, OTIO Web Service at Pixar)
+* [OTIO at SIGGRAPH 2019](https://www.youtube.com/watch?v=aGfR0pu3k6E) (Overview, 2019 updates, Dreamworks, GStreamer, Unity, Marvel, Netflix)
