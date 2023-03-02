@@ -1,4 +1,7 @@
 ## Recordings of Demos and Presentations at OTIO Technical Steering Committee meetings:
+* [OTIO TSC 2023-03-02](https://f.io/4O491y-o) - Avid Media Composer, HPA Roundtable, Pixar Media Composer/OTIO Workflow
+* [OTIO TSC 2023-01-05](https://f.io/wo_uE78W) - ASC Framing Decision Lists
+* [OTIO TSC 2022-09-29](https://f.io/bHAgEWPZ) - Animal Logic's Transition to OTIO
 * [OTIO TSC 2022-06-23](https://f.io/X639bj-W) - Epic Unreal Engine 5 OTIO Plugin (Michael Dolan)
 * [OTIO TSC 2022-05-26](https://f.io/3LBy6vKm) - OTIO in cineSync Play and tlRender (Darby Johnston)
 * [OTIO TSC 2021-04-01](https://f.io/3E1ftBXJ) - OpenAnnotationIO and OpenReviewIO
