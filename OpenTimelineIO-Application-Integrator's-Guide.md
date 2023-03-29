@@ -30,7 +30,7 @@ Existing formats imported or exported from an application can give some hints ab
 - Are `.ale` metadata fields feeling overloaded or under-expressive? 
 - Are there custom XML, CSV, or JSON files that the application is reading/writing? 
 
-Using OTIO in place of these formats can help users integrate you application quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
+Using OTIO in place of these formats can help users integrate your application quicker and with fewer errors by allowing them to skip writing parsers and jump right into using the data.
 
 ## Thinking Beyond EDL
 
