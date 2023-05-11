@@ -1,4 +1,5 @@
 ## Recordings of Demos and Presentations at OTIO Technical Steering Committee meetings:
+* [OTIO TSC 2023-05-11](https://f.io/QbVqCVLH) - Preview of AWS Picchu Edit in DaVinci Resolve (Joshua Minor)
 * [OTIO TSC 2023-03-02](https://f.io/4O491y-o) - Avid Media Composer, HPA Roundtable, Pixar Media Composer/OTIO Workflow
 * [OTIO TSC 2023-01-05](https://f.io/wo_uE78W) - ASC Framing Decision Lists
 * [OTIO TSC 2022-09-29](https://f.io/bHAgEWPZ) - Animal Logic's Transition to OTIO
