@@ -1,5 +1,7 @@
 When working with software that ships with OpenTimelineIO, it is important to know which particular version of OTIO is used, in case there are incompatibilities or feature skew between those versions.
 
+For detailed information about upgrading and downgrading OTIO files between schema versions. See [this documentation](https://opentimelineio.readthedocs.io/en/stable/tutorials/versioning-schemas.html).
+
 | Software | Software Version | OpenTimelineIO Version | Notes |
 | -------- | ---------------- | ---------------------- | ----- |
 | Autodesk RV | 2022.x | 0.14.1 | |
