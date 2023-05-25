@@ -1,4 +1,4 @@
-When working with software that ships with OpenTimelineIO, it can be important to know which particular version of OTIO is used, in case there are incompatibilities or feature skew between those versions.
+When working with software that ships with OpenTimelineIO, it is important to know which particular version of OTIO is used, in case there are incompatibilities or feature skew between those versions.
 
 | Software | Software Version | OpenTimelineIO Version | Notes |
 | -------- | ---------------- | ---------------------- | ----- |
