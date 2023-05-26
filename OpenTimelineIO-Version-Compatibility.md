@@ -5,7 +5,7 @@ For detailed information about upgrading and downgrading OTIO files between sche
 | Software | Software Version | OpenTimelineIO Version | Notes |
 | -------- | ---------------- | ---------------------- | ----- |
 | Autodesk RV | 2022.x | 0.14.1 | |
-| [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | 18.5 |  | |
+| [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) | 18.5 | 0.15 | |
 | [ftrack cineSyncPlay](https://www.ftrack.com/en/2022/04/cinesync-5-the-next-generation-of-media-review-is-here.html) | 5.3 | 0.15 | |
 | [Cezanne Studio](https://cezanne.ahead.io/cezanne-studio/) | ? | ? | |
 | [Matchbox](https://www.thecargocult.nz/products/matchbox) | ? | ? | |
