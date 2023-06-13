@@ -1,4 +1,6 @@
 ## Recordings of Demos and Presentations at OTIO Technical Steering Committee meetings:
+* [OTIO TSC 2023-06-08](https://f.io/dHXevHxk) - OTIO+USD Proof-of-concept Draft Document (Joshua Minor)
+* [OTIO TSC 2023-05-25](https://f.io/ahx04ipT) - OpenTimelineIO Context for Creatives (Ben Schofield)
 * [OTIO TSC 2023-05-11](https://f.io/QbVqCVLH) - Preview of AWS Picchu Edit in DaVinci Resolve (Joshua Minor)
 * [OTIO TSC 2023-03-02](https://f.io/4O491y-o) - Avid Media Composer, HPA Roundtable, Pixar Media Composer/OTIO Workflow
 * [OTIO TSC 2023-01-05](https://f.io/wo_uE78W) - ASC Framing Decision Lists
