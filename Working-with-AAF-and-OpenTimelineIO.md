@@ -1,4 +1,4 @@
-# Working with OpenTimelineIO and AAF
+# Working with AAF and OpenTimelineIO
 
 When working with OTIO and AAF together there are quite a few details that must align for smooth interoperation. This guide will attempt to show you how to do
 some common operations, such as converting between OTIO and AAF, relinking media, etc.
