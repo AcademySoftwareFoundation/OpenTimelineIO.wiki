@@ -3,7 +3,7 @@
 When working with OTIO and AAF together there are quite a few details that must align for smooth interoperation. This guide will attempt to show you how to do
 some common operations, such as converting between OTIO and AAF, relinking media, etc.
 
-AAF is well supported by several applications in the video and audio editing industry. Avid Media Composer & Pro Tools, Adobe Premiere, Davinci Resolve, and several others support AAF. If you are looking for rich interchange, including media transfer between applications that already support AAF, then using AAF for that purpose is a great choice.
+AAF is well supported by several applications in the video and audio editing industry. Avid Media Composer & Pro Tools, Adobe Premiere, DaVinci Resolve, and several others support AAF. If you are looking for rich interchange, including media transfer between applications that already support AAF, then using AAF for that purpose is a great choice.
 
 If you are working with a mixture of applications where some support AAF and others do not, or you want to just get essential playlist information from an AAF without getting into the details, then OTIO can help you build a pipeline to pass timelines and metadata through your workflow.
 
@@ -81,7 +81,7 @@ If you have RV, you can use `otioconvert` to produce an RV session file.
 
 ## Media Inventory
 
-...
+[insert example of using otiotool to list the media used in an OTIO]
 
 ## OTIO to AAF
 
