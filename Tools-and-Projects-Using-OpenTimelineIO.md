@@ -1,6 +1,6 @@
 OpenTimelineIO is used in a variety of other software and projects. If you know of any, feel free to add them to this list (in alphabetical order).
 
-Playback/Review Applications:
+## Playback/Review Applications:
 - [Cezanne](http://cezanne.ahead.io/cezanne-studio/) - Media player and review tool.
 - [ftrack cineSync Play](https://www.ftrack.com/en/cinesync-play) - Frame-accurate playback & review & tool.
 - [Hiero](https://www.foundry.com/products/nuke-family/hiero) - Multi-shot management, conform, editorial, review and distribution workflows tool.
@@ -9,14 +9,13 @@ Playback/Review Applications:
 - [RV](https://www.shotgridsoftware.com/rv/) - The commercial version of OpenRV (as of release "2022.0")
 - [tlRender](https://github.com/darbyjohnston/tlRender) - An open source library for building playback and review applications for visual effects, film, and animation.
 
-Non-Linear Video Editors:
+## Non-Linear Video Editors:
 - [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) - DaVinci
 Resolve 18 - supports OTIO and OTIOZ import/export in both the free and paid versions of the app.
 - [Kdenlive](https://kdenlive.org/en/about/) - KDE Non-Linear Video Editor - supports OTIO as of [version 20.04](https://kdenlive.org/en/2020/04/kdenlive-20-04-is-out/)
 - [Olive](https://olivevideoeditor.org/) Free open-source non-linear video editor - supports OTIO [import](https://github.com/olive-editor/olive/blob/master/app/task/project/loadotio/loadotio.cpp) and [export](https://github.com/olive-editor/olive/blob/master/app/task/project/saveotio/saveotio.cpp).
 
-
-Other:
+## Other Applications/Plugins/etc:
 
 - [Altera](https://cine.dev/) - Metadata Management tool (coming soon).
 - [EditReader](http://www.editreader.co.uk/) - Animatic and animation production timeline manager, tracks timeline changes etc. Supports OTIO input and output in version 4.
