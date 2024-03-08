@@ -18,6 +18,7 @@ Resolve 18 - supports OTIO and OTIOZ import/export in both the free and paid ver
 ## Other Applications/Plugins/etc:
 
 - [Altera](https://cine.dev/) - Metadata Management tool (coming soon).
+- [Blender VSE IO](https://gitlab.com/superprod/stax_suite/vse_io) - Blender Video Sequence Editor add-on for importing and exporting various editorial interchange formats.
 - [EditReader](http://www.editreader.co.uk/) - Animatic and animation production timeline manager, tracks timeline changes etc. Supports OTIO input and output in version 4.
 - [hiero-otio](https://github.com/apetrynet/hiero-otio/) - Import and export OpenTimelineIO files directly in Hiero or Nuke Studio.
 - [Magla](https://github.com/magnetic-lab/magla) - A free SQL-powered data pipeline for animation and visual-effects freelancers and studios, with an emphasis on dynamically generated OTIO timelines.
