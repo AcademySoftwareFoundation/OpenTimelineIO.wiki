@@ -26,7 +26,7 @@ _Does it have to be something we marked as "good first issue?"_ No.
 _Can it be something that's not a currently filed issue at all?_ Yes!  
 _Can it be something that you have a particular interest in, because it's related to how you or your company use OpenTimelineIO?_ YES! This would be the ideal case.
 
-[Get Set Up](https://github.com/OpenImageIO/oiio/wiki/Dev-Days-2023#choosing-a-task)
+## Get Set Up
 There will be a decent amount of prep work and setup required to get your development environment ready to contribute. Please don't underestimate this time - if it's your first time building a project from source, please allow yourself at least a day or two to make sure your Python environment is setup and familiarize yourself with CMake (helpful documentation is available on the main Dev Days Wiki). Even if you're more experienced with the build process, please allow a few hours for setup, in case you run into issues specific to OTIO and/or your platform. We provide build instructions for Linux, Mac, and Windows, but cannot reasonably test for all permutations within them. For OTIO specifically, please keep in mind that the majority of our developers are based on Linux or Mac development environments. We will do our best to assist with Windows, but please allow ample time. 
 
 Build instructions can be found [here](https://opentimelineio.readthedocs.io/en/stable/tutorials/quickstart.html#developer-quickstart).
