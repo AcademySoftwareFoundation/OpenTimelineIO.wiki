@@ -1,7 +1,7 @@
 Hello, and welcome to [ASWF Dev Days](https://www.aswf.io/dev-days-2024/)! We're so excited that you are interested in contributing to OpenTimelineIO!
 
 ## What is this?
-In case you got here directly through OTIO's site - the ASWF is organizing an event called "Dev Days," which is kind of a hackathon with the goal of getting people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 25-26, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions, review code, and help you through the process.
+In case you got here directly through OTIO's site - the ASWF is organizing an event called "Dev Days," which is kind of a hackathon with the goal of getting people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 26-27, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions, review code, and help you through the process.
 
 Check out [the ASWF Dev Days site](https://www.aswf.io/dev-days-2024/) and the participating projects. If you are interested in participating, please register! If you have questions, please reach out, or join the [#devdays slack channel](https://academysoftwarefdn.slack.com/archives/C05L5AT64H2) on the [ASWF Slack](http://slack.aswf.io/) instance. 
 
