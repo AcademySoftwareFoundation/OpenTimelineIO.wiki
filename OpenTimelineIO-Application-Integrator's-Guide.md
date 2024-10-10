@@ -20,7 +20,7 @@ As a developer, you know your application's unique features best and only you wi
 
 ## What Is Your Application's Role in the Workflow?
 
-The benefits of OTIO come from the fidelity of editorial it communicates, the ability to add extra arbitrary metadata, and ease of access to that data. What key information or creative decisions are captured or made within the application (e.x. edit points, color decisions, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
+The benefits of OTIO come from the fidelity of editorial it communicates, the ability to add extra arbitrary metadata, and ease of access to that data. What key information or creative decisions are captured or made within the application (e.g. edit points, color decisions, notes/markup, camera report or script continuity data, etc.)? Is there somewhere data is getting lost or degraded when moving through the workflow? Where do users wish they could write scripts or automations to interface with the application?
 
 Existing formats imported or exported from an application can give some hints about how interchange could be improved with OTIO:
 
@@ -231,9 +231,9 @@ When a specific file path/url is available for an asset, use one of the followin
 * [`ExternalReference`](https://sandflow.github.io/otio-core-specification/#object-model-ExternalReference) - Identifies an asset by URL (local files use `file://` urls)
 * [`ImageSequenceReference`](https://sandflow.github.io/otio-core-specification/#object-model-ImageSequenceReference) - Identifies an asset as a set of sequentially numbered images
 
-When there isn't a specific file path, use [`MissingReference`](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media (e.x. reel name, tracking IDs, etc.) should be included in the reference's `metadata` dictionary.
+When there isn't a specific file path, use [`MissingReference`](https://sandflow.github.io/otio-core-specification/#object-model-MissingReference). Any metadata that might help downstream consumers relink the media (e.g. reel name, tracking IDs, etc.) should be included in the reference's `metadata` dictionary.
 
-If a clip's media is generated programmatically (e.x. solid color, white noise, color bars, tone, etc), a [`GeneratorReference`](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used. The `parameters` dictionary should be used to describe the generator configuration (e.x. what color is the solid color? What frequency of tone should be generated? Sine or square wave?).
+If a clip's media is generated programmatically (e.g. solid color, white noise, color bars, tone, etc), a [`GeneratorReference`](https://sandflow.github.io/otio-core-specification/#object-model-GeneratorReference) should be used. The `parameters` dictionary should be used to describe the generator configuration (e.g. what color is the solid color? What frequency of tone should be generated? Sine or square wave?).
 
 ## Markers
 
@@ -241,7 +241,7 @@ A [`Marker`](https://sandflow.github.io/otio-core-specification/#object-model-Ma
 
 The `marked_range` attribute specifies the time range marked in item's local time coordinates. For example, if the marked range is `TimeRange(start_time=RationalTime(0, 24), duration=RationalTime(0, 24))`, then the marker occurs at the beginning of the clip in the timeline, not the beginning of the source media.
 
-The `color` attribute on `Marker` objects describes the color the marker is presented as in the user interface and is commonly used to add workflow-specific context about what the marker is communicating (e.x. RED for chapter markers, BLUE for VFX shot names, etc.). As workflows become more OTIO-aware, this overloaded use case for marker color should be phased out in favor of explicitly describing their purpose in an appropriate `metadata` field.
+The `color` attribute on `Marker` objects describes the color the marker is presented as in the user interface and is commonly used to add workflow-specific context about what the marker is communicating (e.g. RED for chapter markers, BLUE for VFX shot names, etc.). As workflows become more OTIO-aware, this overloaded use case for marker color should be phased out in favor of explicitly describing their purpose in an appropriate `metadata` field.
 
 Some of the ways markers are commonly used include:
 * Noting chapters in a sequence
