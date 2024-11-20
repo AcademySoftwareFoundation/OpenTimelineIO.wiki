@@ -10,6 +10,8 @@ OpenTimelineIO is used in a variety of other software and projects. If you know 
 - [tlRender](https://github.com/darbyjohnston/tlRender) - An open source library for building playback and review applications for visual effects, film, and animation.
 
 ## Non-Linear Video Editors:
+- [Adobe Premiere Pro](https://www.adobe.com/products/premiere.html) - Timeline import/export [(beta)](https://community.adobe.com/t5/premiere-pro-beta-discussions/new-in-beta-otio-import-and-export/td-p/14937493)
+- [AVID Media Composer](https://www.avid.com/media-composer) - Timeline export [(preview)](https://community.avid.com/forums/t/233615.aspx)
 - [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) - DaVinci
 Resolve 18 - supports OTIO and OTIOZ import/export in both the free and paid versions of the app.
 - [Kdenlive](https://kdenlive.org/en/about/) - KDE Non-Linear Video Editor - supports OTIO as of [version 20.04](https://kdenlive.org/en/2020/04/kdenlive-20-04-is-out/)
