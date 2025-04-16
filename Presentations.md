@@ -1,6 +1,6 @@
 ## Recordings of Demos and Presentations at OTIO Technical Steering Committee meetings:
 * [OTIO TSC 2024-09-12](https://f.io/LF7xW4Em) - Toucan Software Renderer Demo (Darby Johnston)
-* [OTIO TSC 2024-08-15](https://f.io/fXEiDoDb) - Transform and CDL Effect Proposals (Will Harris + team @ Foundry)
+* [OTIO TSC 2024-08-15](https://f.io/ou0-QLmS) - Transform and CDL Effect Proposals (Will Harris + team @ Foundry)
 * [OTIO TSC 2023-12-07](https://f.io/fXEiDoDb) - Foundry Nuke Studio OTIO Round-Trip (Will Harris @ Foundry)
 * [OTIO TSC 2023-06-08](https://f.io/dHXevHxk) - OTIO+USD Proof-of-concept Draft Document (Joshua Minor)
 * [OTIO TSC 2023-05-25](https://f.io/ahx04ipT) - OpenTimelineIO Context for Creatives (Ben Schofield)
