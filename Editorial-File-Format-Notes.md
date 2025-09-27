@@ -94,6 +94,7 @@ The correspondence between DaVinci Resolve's Marker/Flag colors and OTIO colors 
 | Sand | GREEN | 
 | Cocoa | BLACK | 
 | Cream | WHITE |
+| - (Green) | ORANGE |
 
 - Colors exclusive to DaVinci Resolve will fallback to `GREEN` in OTIO.
-- There are no corresponding colors for `ORANGE` and `MAGENTA` in DaVinci Resolve.
+- There are no corresponding colors for `ORANGE` in DaVinci Resolve. 
