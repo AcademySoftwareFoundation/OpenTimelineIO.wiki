@@ -70,3 +70,30 @@ The Premiere Pro interface doesn't name the colors, it just provides color swatc
 |FF|FC|8D|42|
 |FF|B1|8B|AF|
 |FF|D6|F4|19|
+
+
+### Davinci
+
+The correspondence between DaVinci Resolve's Marker/Flag colors and OTIO colors is as follows:
+
+|Davinci's Color| in OTIO|
+|-----|----|
+| Blue |BLUE | 
+| Cyan | CYAN | 
+| Green | GREEN | 
+| Yellow | YELLOW | 
+| Red | RED | 
+| Pink | PINK | 
+| Purple | PURPLE | 
+| Fushsia | GREEN | 
+| Rose | GREEN | 
+| Lavender | MAGENTA | 
+| Sky | GREEN | 
+| Mint | GREEN | 
+| Lemon | GREEN | 
+| Sand | GREEN | 
+| Cocoa | BLACK | 
+| Cream | WHITE |
+
+- Colors exclusive to DaVinci Resolve will fallback to `GREEN` in OTIO.
+- There are no corresponding colors for `ORANGE` and `MAGENTA` in DaVinci Resolve.
