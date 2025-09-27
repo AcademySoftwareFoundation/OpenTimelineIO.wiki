@@ -72,29 +72,29 @@ The Premiere Pro interface doesn't name the colors, it just provides color swatc
 |FF|D6|F4|19|
 
 
-### Davinci
+### Davinci Resolve
 
 The correspondence between DaVinci Resolve's Marker/Flag colors and OTIO colors is as follows:
 
-|Davinci's Color| in OTIO|
-|-----|----|
-| Blue |BLUE | 
-| Cyan | CYAN | 
-| Green | GREEN | 
-| Yellow | YELLOW | 
-| Red | RED | 
-| Pink | PINK | 
-| Purple | PURPLE | 
-| Fushsia | GREEN | 
-| Rose | GREEN | 
-| Lavender | MAGENTA | 
-| Sky | GREEN | 
-| Mint | GREEN | 
-| Lemon | GREEN | 
-| Sand | GREEN | 
-| Cocoa | BLACK | 
-| Cream | WHITE |
-| - (Green) | ORANGE |
+|Davinci's Color| in OTIO | Notes |
+|-----|----|-----|
+| Blue |BLUE | ✅ |
+| Cyan | CYAN | ✅ |
+| Green | GREEN | ✅ |
+| Yellow | YELLOW | ✅ |
+| Red | RED | ✅ |
+| Pink | PINK | ✅ |
+| Purple | PURPLE | ✅ |
+| Fushsia | GREEN | Fallback |
+| Rose | GREEN | Fallback |
+| Lavender | MAGENTA | ✔️ Mapping |
+| Sky | GREEN | Fallback |
+| Mint | GREEN | Fallback |
+| Lemon | GREEN | Fallback |
+| Sand | GREEN | Fallback |
+| Cocoa | BLACK | ✔️ Mapping |
+| Cream | WHITE | ✔️ Mapping |
+| - | ORANGE | Fallback |
 
 - Colors exclusive to DaVinci Resolve will fallback to `GREEN` in OTIO.
-- There are no corresponding colors for `ORANGE` in DaVinci Resolve. 
+- There are no corresponding colors for `ORANGE` in DaVinci Resolve. When importing, `ORANGE` fallbacks to `Green`.
