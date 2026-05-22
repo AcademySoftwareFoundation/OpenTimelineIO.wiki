@@ -100,8 +100,8 @@ When we first converted an AAF to OTIO, you may have noticed a bunch of AAF-spec
 
 The OTIO AAF _writer_ will look for that same metadata as a hint about which MobIDs to link to. It looks for these in particular:
 - `clip.metadata.get('AAF',{}).get('SourceID')`
-- `clip.media_reference.get('AAF',{}).get('MobID')
-- `clip.media_reference.get('AAF',{}).get('SourceID')
+- `clip.media_reference.get('AAF',{}).get('MobID')`
+- `clip.media_reference.get('AAF',{}).get('SourceID')`
 
 If none of those are found, then it will look at the `clip.media_reference.target_url` to see if it points to an AAF file, and then extract the MobID from that (assuming it is a single video clip in that AAF).
 
