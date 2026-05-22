@@ -29,10 +29,10 @@ Next, we convert that AAF into an OTIO using the command line tool `otioconvert`
 % otioconvert -i music_video_v10.aaf -o music_video_v10.otio
 ```
 
-We can view the result in `otioview` for a quick visual validation.
+We can view the result in `otioview` or [raven](https://github.com/OpenTimelineIO/raven) for a quick visual validation.
 
 ```
-% otioview music_video_v10.otio
+% raven music_video_v10.otio
 ```
 
 [insert screenshot of otioview here]
