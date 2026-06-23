@@ -14,7 +14,7 @@ In Premiere, the URL to the first frame in the image sequence is used.
 
 More context can be found in [this slack thread](https://academysoftwarefdn.slack.com/archives/CMQ9J4BQC/p1659370696190359)
 
-See also:[Working with OpenTimelineIO and AAF](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/wiki/Working-with-OpenTimelineIO-and-AAF)
+See also:[Working with AAF and OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/wiki/Working-with-AAF-and-OpenTimelineIO)
 
 ## Marker Color
 
