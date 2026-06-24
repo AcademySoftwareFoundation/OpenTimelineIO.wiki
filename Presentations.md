@@ -11,7 +11,7 @@
 * [OTIO TSC 2022-06-23](https://f.io/X639bj-W) - Epic Unreal Engine 5 OTIO Plugin (Michael Dolan @ Epic)
 * [OTIO TSC 2022-05-26](https://f.io/3LBy6vKm) - OTIO in cineSync Play and tlRender (Darby Johnston)
 * [OTIO TSC 2021-04-01](https://f.io/3E1ftBXJ) - OpenAnnotationIO and OpenReviewIO
-* [OTIO TSC 2021-07-21](https://f.io/3E1ftBXJ) - MetaRes
+* [OTIO TSC 2021-07-21](https://f.io/Fkj8fOJX) - MetaRes
 * [OTIO TSC 2021-12-09](https://f.io/8kkcWnM_) - Foundry and OpenAssetIO
 
 ## Yearly Overview Presentations:
